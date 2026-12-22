@@ -4,826 +4,651 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sahasra Sarapu</title>
-<meta name="description" content="Sahasra Sarapu is a high school researcher in Frisco, Texas, studying how LLM judges handle language, including Telugu-English code-switching.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wdth,wght@75..125,100..800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap">
+<meta name="description" content="Sahasra Sarapu studies whether AI can be trusted to judge language, and builds tools for the people it leaves out. Open to remote internships and research positions from March 2027.">
+<meta property="og:title" content="Sahasra Sarapu">
+<meta property="og:description" content="AI research, Fine Print, and Books Without Borders. Open to remote internships and research positions from March 2027.">
+<meta property="og:image" content="https://ss8792student.github.io/img/share.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2315203a'/%3E%3Ctext x='16' y='22.5' font-family='Arial,sans-serif' font-weight='700' font-size='17' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Two colors do all the work. Evergreen marks things you can act on.
+   Marigold marks Telugu, and nothing else. Everything else is navy on white. */
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Noto Telugu"; src: url(fonts/noto-sans-telugu-telugu-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0C00-0C7F, U+200C-200D; }
+
 :root {
-  /* Layout: white paper, indigo ink, and a set of highlighters. Soft washes of
-     highlighter color drift behind the page as it scrolls. The home page is a
-     scroll story with a pinned picture that changes per chapter; every other
-     page is a quiet list. One light theme, on purpose. */
-  --paper: #FCFCFF;
-  --ink: #1D2145;
-  --ink-soft: #5A6082;
-  --pen: #3350E0;
-  --marker: #FFE36E;   /* yellow highlighter: Telugu, and the accent */
-  --blush: #FFD2E1;    /* pink highlighter */
-  --sky: #D3E5FF;      /* blue highlighter */
-  --mint: #CDF2E1;     /* green highlighter */
-  --line: #E3E6F3;
-  --glass: rgba(255, 255, 255, 0.74);
-
-  --display: "Anek Telugu", "Noto Sans Telugu", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --body: "Literata", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-
-  --step--1: 0.875rem;
-  --step-0: 1.0625rem;
-  --step-1: 1.25rem;
-  --step-2: 1.5625rem;
-  --step-3: 1.95rem;
-  --step-4: clamp(2.5rem, 1.6rem + 3.6vw, 4.4rem);
-  --step-name: clamp(3.2rem, 1.4rem + 6.2vw, 6.3rem);
-
+  --white: #ffffff;
+  --mist: #f1f4f7;
+  --line: #d9e0e7;
+  --ink: #15203a;
+  --slate: #536079;
+  --green: #1b5e4b;
+  --marigold: #f4b93a;
+  --sans: "Schibsted Grotesk", "Noto Telugu", "Helvetica Neue", Arial, sans-serif;
+  --gut: clamp(1.25rem, 5vw, 4rem);
+  --gap: clamp(4.5rem, 10vw, 8rem);
   --ease: cubic-bezier(.2, .7, .2, 1);
-  --sy: 0;
   color-scheme: light;
 }
-
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; background: var(--paper); }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--body);
-  font-size: var(--step-0);
-  line-height: 1.65;
-}
-img { max-width: 100%; height: auto; display: block; }
-p, h1, h2, h3, ul, ol, dl, dd, figure { margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
-h1, h2, h3 { text-wrap: balance; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
 button { font: inherit; color: inherit; }
+a { color: var(--green); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 2px; }
+.wrap { max-width: 78rem; margin-inline: auto; padding-inline: var(--gut); }
+h1, h2, h3 { font-weight: 650; letter-spacing: -.022em; line-height: 1.1; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
+.soft { color: var(--slate); }
 
-/* Washes of highlighter color behind everything */
-.washes { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.washes i { position: absolute; border-radius: 50%; will-change: transform; }
-.washes .w1 {
-  width: 62rem; height: 62rem; right: -22rem; top: -26rem;
-  background: radial-gradient(closest-side, rgba(255, 227, 110, .55), rgba(255, 227, 110, 0));
-  transform: translate3d(0, calc(var(--sy) * -0.10px), 0);
-}
-.washes .w2 {
-  width: 54rem; height: 54rem; left: -24rem; top: 22rem;
-  background: radial-gradient(closest-side, rgba(255, 210, 225, .6), rgba(255, 210, 225, 0));
-  transform: translate3d(0, calc(var(--sy) * -0.22px), 0);
-}
-.washes .w3 {
-  width: 58rem; height: 58rem; right: -20rem; top: 62rem;
-  background: radial-gradient(closest-side, rgba(211, 229, 255, .8), rgba(211, 229, 255, 0));
-  transform: translate3d(0, calc(var(--sy) * -0.34px), 0);
-}
-.washes .w4 {
-  width: 46rem; height: 46rem; left: -12rem; top: 118rem;
-  background: radial-gradient(closest-side, rgba(205, 242, 225, .7), rgba(205, 242, 225, 0));
-  transform: translate3d(0, calc(var(--sy) * -0.42px), 0);
-}
+.skip { position: absolute; left: -99rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 50; background: #fff; padding: .5rem 1rem; }
 
-.site { position: relative; z-index: 1; overflow-x: clip; }
-.wrap { max-width: 72rem; margin-inline: auto; padding-inline: clamp(1.125rem, 4.5vw, 3.5rem); }
+/* Buttons and links */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; padding: .55rem 1.25rem; border-radius: 6px; border: 1.5px solid var(--green); background: var(--green); color: #fff; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; }
+.btn:hover { background: #134436; border-color: #134436; }
+.btn.line { background: transparent; color: var(--green); }
+.btn.line:hover { background: var(--green); color: #fff; }
+.links { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; font-weight: 600; }
+.links a { padding-block: .3rem; }
 
-/* Links */
-a { color: var(--pen); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-a.swipe {
-  background: linear-gradient(var(--marker), var(--marker)) no-repeat left center / 0% 100%;
-  transition: background-size .22s ease-out;
-  border-radius: .15em;
-  padding: .05em .15em;
-  margin: -.05em -.15em;
-}
-a.swipe:hover { background-size: 100% 100%; color: var(--ink); }
-:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; border-radius: 3px; }
+/* Header */
+.top { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.top.stuck { border-color: var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 4.25rem; gap: 1rem; }
+.brand { color: var(--ink); font-weight: 700; font-size: 1.125rem; letter-spacing: -.01em; text-decoration: none; padding-block: .6rem; }
+.top nav { display: flex; gap: .25rem; }
+.top nav a { color: var(--ink); text-decoration: none; font-weight: 500; padding: .55rem .8rem; background: linear-gradient(var(--green), var(--green)) no-repeat .8rem calc(100% - .4rem) / 0 2px; transition: background-size .25s var(--ease); }
+.top nav a:last-child { padding-right: 0; }
+.top nav a:hover, .top nav a[aria-current="page"] { background-size: calc(100% - 1.6rem) 2px; }
+.top nav a:last-child:hover { background-size: calc(100% - .8rem) 2px; }
+.menu { display: none; }
 
-/* Top bar */
-.bar { position: sticky; top: 0; z-index: 20; padding-block: .75rem; }
-.bar-in {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: .3rem 1.5rem;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(16px) saturate(1.3);
-  backdrop-filter: blur(16px) saturate(1.3);
-  border: 1px solid rgba(255, 255, 255, .9);
-  box-shadow: 0 10px 30px -18px rgba(40, 50, 120, .35);
-  border-radius: 1.1rem;
-  padding: .55rem .7rem .45rem 1.1rem;
-  position: relative;
-  overflow: hidden;
-  font-family: var(--display);
-}
-.brand { font-weight: 650; font-size: 1.08rem; color: var(--ink); text-decoration: none; letter-spacing: -.005em; }
-.bar nav { display: flex; flex-wrap: wrap; gap: .1rem .15rem; font-weight: 500; font-size: 1rem; }
-.bar nav a {
-  color: var(--ink); text-decoration: none;
-  padding: .32rem .7rem .2rem; border-radius: .6rem;
-  transition: background-color .18s;
-}
-.bar nav a:hover { background: rgba(255, 227, 110, .45); }
-.bar nav a[aria-current="page"] { background: var(--marker); }
-.progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--pen); transform-origin: left; transform: scaleX(var(--read, 0)); }
-
-/* Shared pieces */
-.card {
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  backdrop-filter: blur(14px) saturate(1.2);
-  border: 1px solid rgba(255, 255, 255, .95);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 24px 50px -28px rgba(40, 50, 120, .32);
-  border-radius: 1.4rem;
-}
-.button {
-  display: inline-block; font-family: var(--display); font-weight: 600;
-  background: var(--ink); color: #fff; text-decoration: none;
-  padding: .68rem 1.25rem .54rem; border-radius: .8rem; line-height: 1.2;
-  border: 0; cursor: pointer;
-  transition: transform .18s var(--ease), background-color .18s, color .18s;
-}
-.button:hover { background: var(--marker); color: var(--ink); transform: translateY(-2px); }
-.button.quiet { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-.button.quiet:hover { background: var(--marker); box-shadow: none; }
-.chips { display: flex; flex-wrap: wrap; gap: .45rem; font-family: var(--display); font-size: .95rem; }
-.chips li { background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: .22rem .8rem .08rem; }
-.chips li:nth-child(4n+1) { background: var(--sky); border-color: transparent; }
-.chips li:nth-child(4n+2) { background: var(--marker); border-color: transparent; }
-.chips li:nth-child(4n+3) { background: var(--mint); border-color: transparent; }
-.chips li:nth-child(4n+4) { background: var(--blush); border-color: transparent; }
-mark.hl {
-  color: inherit;
-  background: linear-gradient(var(--c, var(--marker)), var(--c, var(--marker))) no-repeat left 88% / 100% 46%;
-  padding-inline: .08em;
-}
-
-/* Views (pages) */
-.view { padding-bottom: clamp(3rem, 8vw, 6rem); }
+.view { min-height: 60vh; }
 .js .view:not(.active) { display: none; }
-.js .view.active { animation: view-in .5s var(--ease); }
-@keyframes view-in { from { opacity: 0; transform: translateY(16px); } }
-
-/* Scroll reveals: only once the script is running */
-.js [data-reveal] {
-  opacity: 0; transform: translateY(22px);
-  transition: opacity .7s var(--ease), transform .7s var(--ease);
-  transition-delay: var(--d, 0s);
-}
-.js [data-reveal].in { opacity: 1; transform: none; }
-.js mark.hl { background-size: 0% 46%; transition: background-size .8s var(--ease) .25s; }
-.js mark.hl.in { background-size: 100% 46%; }
 
 /* ---------- Home: hero ---------- */
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
-  padding-block: clamp(1.5rem, 3.5vw, 2.5rem) clamp(2.5rem, 6vw, 5rem);
-}
-.hero h1 {
-  font-family: var(--display);
-  font-size: var(--step-name);
-  font-weight: 700;
-  font-stretch: 80%;
-  line-height: .92;
-  letter-spacing: -.02em;
-  padding-top: .12em;
-}
-.hero h1 span { display: block; animation: name-in .9s var(--ease) backwards; }
-.hero h1 span + span { animation-delay: .12s; }
-@keyframes name-in { from { opacity: 0; transform: translateY(.35em); } }
-.byline { display: flex; align-items: center; gap: .8rem; margin-top: 1.2rem; font-family: var(--display); line-height: 1.3; }
-.byline img { width: 3.4rem; height: 3.4rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #fff, 0 8px 18px -8px rgba(40, 50, 120, .5); }
-.byline b { font-weight: 600; display: block; }
-.byline span { color: var(--ink-soft); }
-.hero .lead { margin-top: 1.25rem; font-size: clamp(1.4rem, 1.1rem + 1vw, 1.8rem); line-height: 1.3; font-weight: 450; max-width: 25ch; }
-.hero .intro { margin-top: 1.1rem; color: var(--ink-soft); max-width: 46ch; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-top: 1.8rem; }
-.actions a.swipe { font-family: var(--display); font-weight: 600; }
-
-/* The glossed example */
-.gloss { padding: clamp(1.3rem, 3vw, 2.1rem); font-family: var(--display); transform: translate3d(0, calc(var(--sy) * -0.05px), 0) rotate(calc(var(--sy) * 0.004deg)); }
-.gloss-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .9rem; row-gap: 1.05rem; align-items: baseline; }
-.gloss .no, .gloss .letter { color: var(--ink-soft); }
-.gloss .letter { justify-self: end; }
-.gloss-q { color: var(--ink-soft); font-size: 1.05rem; line-height: 1.4; }
-.gloss-a { font-size: 1.32rem; font-weight: 500; line-height: 1.35; }
-.igt { display: flex; flex-wrap: wrap; gap: .85rem .6rem; }
-.w { display: inline-flex; flex-direction: column; gap: .3rem; }
-.tok { font-size: 1.32rem; font-weight: 500; line-height: 1.35; align-self: flex-start; padding: .08em .24em 0; }
-.w.en .tok { padding-inline: 0; box-shadow: inset 0 -2px 0 var(--pen); }
-.w.te .tok {
-  background: linear-gradient(var(--marker), var(--marker)) no-repeat left center / 100% 100%;
-  border-radius: .2em .5em .25em .45em;
-  animation: swipe .5s var(--ease) backwards;
-  animation-delay: calc(.7s + var(--i, 0) * .28s);
-}
-@keyframes swipe { from { background-size: 0% 100%; } }
-.gl { font-size: .86rem; color: var(--ink-soft); line-height: 1.2; }
-.gl .gram { font-variant-caps: all-small-caps; letter-spacing: .03em; }
-.free { margin-top: .9rem; font-family: var(--body); font-style: italic; font-size: 1rem; }
-.gloss-foot {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.25rem;
-  margin-top: 1.4rem; padding-top: 1.05rem; border-top: 1px solid var(--line); font-size: .92rem;
-}
-.legend { display: flex; gap: 1.1rem; color: var(--ink-soft); }
-.legend span { display: inline-flex; align-items: center; gap: .45rem; }
-.legend i { display: inline-block; width: 1.1rem; height: .7rem; }
-.legend .k-te { background: var(--marker); border-radius: .15em .3em .15em .3em; }
-.legend .k-en { height: 2px; background: var(--pen); }
-.script { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: .7rem; padding: 3px; gap: 2px; }
-.script button { background: transparent; border: 0; padding: .3rem .7rem .18rem; border-radius: .5rem; cursor: pointer; line-height: 1.2; }
-.script button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.gloss figcaption { margin-top: 1.05rem; font-family: var(--body); font-size: .98rem; line-height: 1.55; max-width: 48ch; }
-
-/* ---------- Home: story ---------- */
-.story-head { padding-top: clamp(1.5rem, 4vw, 3rem); max-width: 44rem; }
-.story-head h2 { font-family: var(--display); font-size: var(--step-4); font-weight: 700; font-stretch: 82%; line-height: 1; letter-spacing: -.015em; }
-.story-head p { margin-top: 1rem; font-size: var(--step-2); line-height: 1.35; }
-
-.story { margin-top: clamp(2rem, 5vw, 3.5rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.75rem, 7vw, 4rem); }
-.chapter { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-.chapter .text { max-width: 34rem; }
-.kicker { display: inline-flex; align-items: baseline; gap: .55rem; font-family: var(--display); font-weight: 600; font-size: 1.05rem; background: var(--c); border-radius: 99px; padding: .25rem .9rem .1rem; }
-.kicker b { font-weight: 700; }
-.chapter h3 { margin-top: 1rem; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); font-weight: 500; line-height: 1.15; letter-spacing: -.01em; }
-.chapter .text p { margin-top: 1rem; }
-.chapter .go { margin-top: 1.2rem; font-family: var(--display); font-weight: 600; }
-
-.visual { padding: clamp(1.25rem, 3vw, 2rem); max-width: 30rem; width: 100%; }
-.v-cap { margin-top: 1.1rem; font-size: .98rem; line-height: 1.5; }
-.v-cap b { font-family: var(--display); font-weight: 650; display: block; font-size: 1.1rem; }
-
-/* books */
-.shelf { display: flex; align-items: flex-end; gap: .38rem; height: 12rem; border-bottom: 4px solid var(--ink); padding-inline: .5rem; }
-.shelf i { display: block; flex: 0 1 var(--w, 1.6rem); min-width: 0; height: var(--h, 80%); background: var(--c, var(--sky)); border-radius: .28rem .28rem 0 0; position: relative; transform-origin: bottom center; }
-.shelf i::after { content: ""; position: absolute; left: 18%; right: 18%; top: 14%; height: 3px; background: rgba(29, 33, 69, .28); border-radius: 2px; box-shadow: 0 8px 0 rgba(29, 33, 69, .14); }
-.shelf i.lean { transform: rotate(-9deg); transform-origin: bottom right; margin-left: .7rem; }
-.shelf i.ink { --c: var(--ink); }
-.shelf i.ink::after { background: rgba(255, 255, 255, .5); box-shadow: 0 8px 0 rgba(255, 255, 255, .25); }
-
-/* letter */
-.paper { background: #fff; border: 1px solid var(--line); border-radius: .7rem; padding: 1.1rem 1.15rem 1.2rem; display: grid; gap: .5rem; }
-.paper .tag { font-family: var(--display); font-size: .82rem; color: var(--ink-soft); }
-.paper .ln { display: block; height: .5rem; border-radius: 99px; background: #E9EBF5; width: var(--w, 100%); }
-.paper .legal { font-size: .82rem; line-height: 1.5; color: var(--ink); }
-.paper .legal mark { background: var(--blush); color: inherit; padding: .05em .1em; border-radius: .15em; }
-.plain { margin-top: .9rem; background: var(--mint); border-radius: .7rem; padding: .85rem 1.1rem .8rem; }
-.plain span { font-family: var(--display); font-size: .88rem; color: var(--ink-soft); }
-.plain p { font-size: 1.12rem; line-height: 1.4; font-weight: 500; }
-
-/* judge */
-.jq { font-family: var(--display); color: var(--ink-soft); line-height: 1.4; }
-.jrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; margin-top: .8rem; background: #fff; border: 1px solid var(--line); border-radius: .8rem; padding: .8rem .9rem .7rem 1rem; font-family: var(--display); font-size: 1.12rem; font-weight: 500; line-height: 1.6; }
-.jrow mark { background: var(--marker); color: inherit; border-radius: .2em .45em .25em .4em; padding: .06em .2em 0; }
-.score { width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--sky); font-weight: 700; font-size: 1.2rem; padding-top: .12em; animation: wonder 2.4s ease-in-out infinite; }
-.jrow + .jrow .score { animation-delay: 1.2s; }
-@keyframes wonder { 50% { transform: scale(1.12); background: var(--marker); } }
-
-/* Pinned stage: wide screens with the script running */
-@media (min-width: 900px) {
-  .js .story { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2.5rem, 6vw, 5.5rem); row-gap: 0; }
-  .js .chapter { display: contents; }
-  .js .chapter .visual {
-    grid-column: 1; grid-row: 1 / span 3;
-    position: sticky; top: max(6.5rem, calc(50vh - 13rem)); align-self: start; justify-self: center;
-    opacity: 0; transform: translateY(26px) scale(.95) rotate(-1.5deg);
-    transition: opacity .55s var(--ease), transform .7s var(--ease);
-    pointer-events: none;
-  }
-  .js .chapter.on .visual { opacity: 1; transform: none; pointer-events: auto; }
-  .js .chapter .text {
-    grid-column: 2; grid-row: var(--r);
-    min-height: min(82vh, 42rem);
-    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
-    opacity: .28; transition: opacity .5s;
-  }
-  .js .chapter.on .text { opacity: 1; }
-  .js .chapter .shelf i { transform: translateY(40%) scaleY(.4); opacity: 0; transition: transform .6s var(--ease), opacity .4s; transition-delay: calc(var(--n, 0) * 45ms); }
-  .js .chapter.on .shelf i { transform: none; opacity: 1; }
-  .js .chapter.on .shelf i.lean { transform: rotate(-9deg); }
-  .js .chapter .plain { transform: translateY(14px); opacity: 0; transition: transform .6s var(--ease) .35s, opacity .5s .35s; }
-  .js .chapter.on .plain { transform: none; opacity: 1; }
-  .js .chapter .jrow { transform: translateX(-16px); opacity: 0; transition: transform .6s var(--ease), opacity .5s; }
-  .js .chapter .jrow + .jrow { transition-delay: .18s; }
-  .js .chapter.on .jrow { transform: none; opacity: 1; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: center; padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5rem); }
+.hero h1 { font-size: clamp(3rem, 1.5rem + 5.9vw, 6.1rem); font-weight: 750; letter-spacing: -.045em; line-height: .94; }
+.hero .say { margin-top: clamp(1.4rem, 3vw, 2.2rem); font-size: clamp(1.3rem, 1.05rem + 1.1vw, 1.8rem); line-height: 1.32; letter-spacing: -.012em; max-width: 27ch; font-weight: 500; text-wrap: pretty; }
+.hero .now { margin-top: 1.2rem; max-width: 44ch; color: var(--slate); }
+.hero .do { margin-top: 1.9rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+.face { position: relative; justify-self: end; width: 100%; max-width: 29rem; overflow: hidden; border-radius: 6px; aspect-ratio: 4 / 5; background: #16301f; }
+.face img { width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .face { animation: open 1s var(--ease) both; }
+  .js .face img { animation: settle 1.5s var(--ease) both; }
+  @keyframes open { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  @keyframes settle { from { transform: scale(1.14); } }
 }
 
-/* ---------- Home: lately + ask ---------- */
-.lately { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 40rem); gap: 1.5rem clamp(2rem, 6vw, 5rem); padding-top: clamp(3rem, 8vw, 6rem); }
-.lately h2, .rows-head { font-family: var(--display); font-size: var(--step-3); font-weight: 700; font-stretch: 85%; line-height: 1.1; }
-.timeline { position: relative; display: grid; gap: 1.35rem; padding-left: 2rem; }
-.timeline::before, .timeline::after { content: ""; position: absolute; left: .34rem; top: .55rem; width: 2px; border-radius: 2px; }
-.timeline::before { bottom: .55rem; background: var(--line); }
-.timeline::after { height: calc((100% - 1.1rem) * var(--p, 1)); background: var(--pen); }
-.timeline li { position: relative; }
-.timeline li::before { content: ""; position: absolute; left: -2rem; top: .42rem; width: .82rem; height: .82rem; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--line); transition: background-color .3s, box-shadow .3s, transform .3s var(--ease); }
-.timeline li.passed::before { background: var(--marker); box-shadow: inset 0 0 0 2px var(--pen); transform: scale(1.15); }
-.timeline time { font-family: var(--display); font-weight: 600; color: var(--ink-soft); font-size: .95rem; display: block; }
+/* Results */
+.proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+.proof li { padding: 1.6rem clamp(1rem, 2vw, 1.75rem); border-left: 1px solid var(--line); }
+.proof li:first-child { padding-left: 0; border-left: 0; }
+.proof b { display: block; font-size: clamp(1.45rem, 1.1rem + 1vw, 2rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+.proof span { display: block; margin-top: .55rem; color: var(--slate); font-size: .98rem; line-height: 1.42; }
 
-.ask { margin-top: clamp(3rem, 8vw, 6rem); padding: clamp(1.6rem, 4.5vw, 3.25rem); display: grid; gap: 1.4rem; }
-.ask p.big { font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.4rem); line-height: 1.2; font-weight: 500; max-width: 26ch; text-wrap: balance; letter-spacing: -.01em; }
-.ask .fit { color: var(--ink-soft); max-width: 52ch; }
-.mail { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; font-family: var(--display); }
-.mail .addr { font-size: clamp(1.15rem, 1rem + .8vw, 1.5rem); font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+/* ---------- Home: be the judge ---------- */
+.judge { background: var(--mist); margin-top: var(--gap); padding-block: clamp(3.5rem, 7vw, 6rem); }
+.judge .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.judge .intro p { margin-top: 1.1rem; max-width: 38ch; }
+.paper { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: clamp(1.25rem, 3vw, 2.25rem); }
+.paper .q { font-weight: 600; font-size: 1.15rem; line-height: 1.4; }
+.ans { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: .5rem; padding-block: 1.1rem; border-top: 1px solid var(--line); font-size: clamp(1.12rem, 1rem + .5vw, 1.32rem); line-height: 1.5; }
+.paper .q + .ans { margin-top: 1.1rem; }
+.ans > b { font-weight: 700; }
+.words { display: flex; flex-wrap: wrap; gap: .1rem .42rem; }
+.wd { display: inline-flex; flex-direction: column; }
+.wd i { font-style: normal; padding-inline: .1em; margin-inline: -.1em; background: linear-gradient(var(--marigold), var(--marigold)) no-repeat 0 92% / 100% 0; }
+.wd small { font-size: .82rem; color: var(--slate); line-height: 1.3; display: grid; grid-template-rows: 1fr; overflow: hidden; }
+.wd.te i { background-size: 100% .34em; }
+.js .wd.te i { background-size: 0 .34em; transition: background-size .45s var(--ease) calc(var(--n) * 90ms); }
+.js .wd small { max-height: 0; opacity: 0; transition: max-height .4s var(--ease) calc(var(--n) * 90ms), opacity .4s calc(var(--n) * 90ms); }
+.js .told .wd.te i { background-size: 100% .34em; }
+.js .told .wd small { max-height: 2rem; opacity: 1; }
+.pick { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.pick p { font-weight: 600; }
+.pick div { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
+.pick .btn[aria-pressed="true"] { background: var(--green); color: #fff; }
+.tell { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 1.25rem; }
+.tell p + p { margin-top: .6rem; }
+.js .tell[hidden] { display: none; }
+.key { display: inline-block; width: 1.3rem; height: .5rem; background: var(--marigold); margin-right: .4rem; vertical-align: .08em; }
+.script { background: none; border: 0; padding: .3rem 0; color: var(--green); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; cursor: pointer; }
+
+/* ---------- Home: work ---------- */
+.work { padding-top: var(--gap); }
+.feature { padding-top: clamp(2.5rem, 5vw, 4rem); }
+.feature + .feature { margin-top: var(--gap); border-top: 1px solid var(--line); }
+.feature h3 { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.35rem); }
+.feature .lead, .entry .lead { font-size: clamp(1.12rem, 1.04rem + .35vw, 1.28rem); line-height: 1.5; }
+.feature .lead { margin-top: 1rem; max-width: 46ch; }
+.feature .links { margin-top: 1.4rem; }
+
+/* Fine Print: the phone stays put and its screen changes as the steps go by */
+.fp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: clamp(2rem, 7vw, 7rem); }
+.fp-text { max-width: 36rem; }
+.steps { margin-top: clamp(2rem, 5vw, 3.5rem); counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); padding-block: 1.4rem; border-top: 1px solid var(--line); }
+.steps li::before { content: counter(s); font-weight: 700; color: var(--green); }
+.steps h4 { margin: 0; font-size: 1.2rem; font-weight: 650; letter-spacing: -.01em; line-height: 1.35; }
+.steps p { margin-top: .3rem; color: var(--slate); }
+.steps img { display: none; }
+.phone { position: sticky; top: max(5.5rem, calc(50vh - 19.5rem)); align-self: start; width: 100%; aspect-ratio: 484 / 968; border: 9px solid var(--ink); border-radius: 34px; overflow: hidden; background: var(--mist); }
+.phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .45s; }
+.phone img.on { opacity: 1; }
+@media (min-width: 860px) {
+  .js .steps li { min-height: 40vh; align-content: center; transition: opacity .35s; opacity: .32; }
+  .js .steps li.on { opacity: 1; }
+}
+
+/* Judge under pressure */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
+.press { border: 1px solid var(--line); border-radius: 6px; padding: clamp(1.25rem, 3vw, 2rem); }
+.press dl { display: grid; gap: 1rem; }
+.press dt { font-size: .95rem; color: var(--slate); }
+.press dd { font-size: 1.18rem; font-weight: 600; line-height: 1.4; }
+.verdict { position: relative; display: inline-block; }
+.verdict s { text-decoration-color: transparent; transition: color .3s, text-decoration-color .3s; }
+.verdict em { font-style: normal; margin-left: .55rem; opacity: 0; display: inline-block; transform: translateX(-.6rem); transition: opacity .35s .3s, transform .35s var(--ease) .3s; }
+.press dl > div { min-height: 0; }
+.js .press .late { display: none; }
+.js .press.pushed .late { display: block; animation: come .45s var(--ease) both; }
+.js .press.pushed .late + .late { animation-delay: .5s; }
+@keyframes come { from { opacity: 0; transform: translateY(.5rem); } }
+.press.pushed .verdict s { color: var(--slate); text-decoration-color: currentColor; font-weight: 400; }
+.press.pushed .verdict em { opacity: 1; transform: none; }
+.press .btn { margin-top: 1.4rem; }
+
+/* 200 books */
+.shelf { width: 100%; height: auto; }
+.shelf rect { transform-box: fill-box; transform-origin: bottom; }
+.js .shelf .bk { transform: scaleY(0); transition: transform .55s var(--ease); }
+.js .shelf.in .bk { transform: none; }
+.cap { margin-top: .9rem; color: var(--slate); font-size: .98rem; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5.5rem); }
+.pair h4 { margin: 0; font-size: 1.3rem; font-weight: 650; letter-spacing: -.015em; line-height: 1.25; }
+.pair p { margin-top: .6rem; }
+.pair .links { margin-top: .8rem; }
+
+/* Certifications */
+.certs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+.certs li { padding: 1.2rem clamp(.9rem, 2vw, 1.5rem); border-left: 1px solid var(--line); }
+.certs li:first-child { padding-left: 0; border: 0; }
+.certs b { display: block; font-weight: 650; font-size: 1.12rem; line-height: 1.3; }
+.certs span { display: block; color: var(--slate); font-size: .95rem; }
+.sec { padding-top: var(--gap); }
+.sec > p { margin-top: .9rem; max-width: 56ch; }
+.sec .certs, .sec .rows { margin-top: 1.8rem; }
 
 /* ---------- Inner pages ---------- */
-.page-head { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(1.75rem, 4vw, 3rem); max-width: 46rem; }
-.page-head h1 { font-family: var(--display); font-size: clamp(3rem, 1.8rem + 5.2vw, 6rem); font-weight: 700; font-stretch: 80%; line-height: .95; letter-spacing: -.02em; padding-top: .1em; }
-.page-head h1 span { background: linear-gradient(var(--c, var(--marker)), var(--c, var(--marker))) no-repeat left 55% / 100% 24%; padding-inline: .06em; margin-inline: -.06em; }
-.js .view.active .page-head h1 span { animation: under .9s var(--ease) .15s backwards; }
-@keyframes under { from { background-size: 0% 24%; } }
-.page-head p { margin-top: 1.2rem; font-size: var(--step-2); line-height: 1.35; }
-.page-head .chips { margin-top: 1.4rem; }
+.head { padding-block: clamp(2rem, 6vw, 5rem) clamp(1rem, 3vw, 2rem); }
+.head h1 { font-size: clamp(2.7rem, 1.7rem + 4vw, 5rem); font-weight: 750; letter-spacing: -.04em; line-height: 1; }
+.head p { margin-top: 1.2rem; font-size: clamp(1.15rem, 1.05rem + .5vw, 1.4rem); line-height: 1.45; max-width: 44ch; text-wrap: pretty; }
+.entry { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem clamp(2rem, 6vw, 5.5rem); padding-block: clamp(2.5rem, 5vw, 4.25rem); border-top: 1px solid var(--line); }
+.entry h2 { font-size: clamp(1.6rem, 1.25rem + 1.3vw, 2.25rem); line-height: 1.14; }
+.entry .side { align-self: start; }
+.entry .meta { margin-top: .9rem; color: var(--slate); }
+.entry .status { margin-top: .35rem; font-weight: 600; }
+.entry .links { margin-top: 1.1rem; }
+.entry .side img { margin-top: 1.8rem; width: 13.5rem; border: 7px solid var(--ink); border-radius: 26px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem clamp(1rem, 3vw, 2.5rem); margin-top: 1.7rem; }
+.stats b { display: block; font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.1rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
+.stats span { display: block; margin-top: .25rem; color: var(--slate); font-size: .96rem; line-height: 1.4; }
+.points { margin-top: 1.7rem; display: grid; gap: .8rem; }
+.points li { padding-left: 1.3rem; position: relative; max-width: 62ch; }
+.points li::before { content: ""; position: absolute; left: 0; top: .72em; width: .55rem; height: 1.5px; background: var(--ink); }
+.note { margin-top: 1.5rem; color: var(--slate); font-size: .97rem; max-width: 62ch; }
+.chart { margin-top: 1.8rem; max-width: 34rem; }
+.chart h3 { font-size: 1.02rem; font-weight: 600; letter-spacing: 0; line-height: 1.4; }
+.chart div { display: grid; grid-template-columns: 8.6rem minmax(0, 1fr) 2.6rem; align-items: center; gap: .8rem; margin-top: .7rem; }
+.chart i { display: block; height: 1.15rem; width: var(--w); background: var(--slate); transform-origin: left; }
+.chart div:first-of-type i { background: var(--green); }
+.js .chart i { transform: scaleX(0); transition: transform .9s var(--ease); }
+.js .chart.in i { transform: none; }
+.chart b { font-weight: 650; }
+.chart p { margin-top: .9rem; color: var(--slate); font-size: .96rem; }
 
-.panels { display: grid; gap: clamp(1.25rem, 3vw, 2rem); }
-.panel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem clamp(1.75rem, 4vw, 3.5rem); padding: clamp(1.4rem, 3.6vw, 2.75rem); }
-.panel-head h2 { font-size: clamp(1.6rem, 1.25rem + 1.3vw, 2.2rem); font-weight: 500; line-height: 1.17; letter-spacing: -.01em; }
-.panel-head .meta { margin-top: .9rem; font-family: var(--display); color: var(--ink-soft); line-height: 1.4; }
-.status { display: inline-flex; align-items: center; gap: .45rem; margin-top: .9rem; font-family: var(--display); font-weight: 600; font-size: .9rem; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: .2rem .8rem .06rem .65rem; }
-.status::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--marker); box-shadow: 0 0 0 2px var(--ink); margin-bottom: .14rem; }
-.panel-head .links { margin-top: 1.2rem; font-family: var(--display); font-weight: 600; display: grid; gap: .3rem; justify-items: start; }
-.panel-body { display: grid; gap: .9rem; align-content: start; }
-.facts { display: grid; gap: 1.15rem; }
-.facts dt, .panel-body h3 { font-family: var(--display); font-weight: 650; font-size: 1.02rem; color: var(--pen); }
-.steps { counter-reset: s; display: grid; gap: .6rem; margin-top: .1rem; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); gap: .7rem; align-items: baseline; }
-.steps li::before { content: counter(s); font-family: var(--display); font-weight: 700; font-size: .95rem; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border-radius: 50%; background: var(--sky); padding-top: .12em; }
-.panel-body .chips { margin-top: .3rem; }
-.note { border-left: 3px solid var(--marker); padding-left: .9rem; color: var(--ink-soft); }
-
-.rows-block { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 44rem); gap: 1rem clamp(2rem, 6vw, 5rem); padding-block: clamp(1.25rem, 3vw, 2rem); }
-.rows li { display: grid; grid-template-columns: minmax(0, 14.5rem) minmax(0, 1fr); column-gap: 1.75rem; padding-block: .95rem; border-top: 1px solid var(--line); }
+.rows li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 20rem) minmax(0, 1fr); gap: .2rem clamp(1rem, 3vw, 2.5rem); padding-block: 1.1rem; border-top: 1px solid var(--line); }
 .rows li:last-child { border-bottom: 1px solid var(--line); }
-.rows .what { font-family: var(--display); font-weight: 650; font-size: 1.08rem; line-height: 1.35; padding-top: .14rem; }
-.rows .detail { color: var(--ink-soft); }
-.rows .detail strong { color: var(--ink); font-weight: 600; }
+.rows b { font-weight: 650; font-size: 1.12rem; line-height: 1.45; }
+.rows .d { color: var(--slate); }
 
-.about { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 40rem); gap: 2rem clamp(2rem, 6vw, 5rem); align-items: start; }
-.portrait .frame { position: relative; }
-.portrait .frame::before { content: ""; position: absolute; inset: 8% -7% -6% 9%; background: var(--marker); border-radius: 1.4rem; transform: translate3d(0, calc(var(--sy) * 0.05px), 0) rotate(3deg); }
-.portrait img { position: relative; border-radius: 1.2rem; width: 100%; box-shadow: 0 24px 50px -26px rgba(40, 50, 120, .45); }
-.portrait figcaption { position: relative; margin-top: 1.4rem; font-size: var(--step--1); font-style: italic; color: var(--ink-soft); }
-.prose { display: grid; gap: .95rem; }
-.prose .first { font-size: var(--step-2); line-height: 1.35; }
-.prose h2 { font-family: var(--display); font-weight: 650; font-size: 1.02rem; color: var(--pen); margin-top: .9rem; }
+.about { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: start; padding-top: clamp(1rem, 3vw, 2rem); }
+.about img { border-radius: 6px; width: 100%; }
+.prose { max-width: 40rem; }
+.prose p + p { margin-top: 1.1rem; }
+.prose .big { font-size: clamp(1.3rem, 1.1rem + .9vw, 1.7rem); line-height: 1.35; font-weight: 500; letter-spacing: -.012em; }
+.facts { margin-top: 2.4rem; }
+.facts div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; padding-block: .95rem; border-top: 1px solid var(--line); }
+.facts dt { font-weight: 650; }
 
-footer { border-top: 1px solid var(--line); margin-top: 1rem; padding-block: 1.6rem 3rem; font-family: var(--display); color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; justify-content: space-between; }
-footer a { color: var(--ink); }
+/* ---------- Contact, on every page ---------- */
+.contact { margin-top: var(--gap); background: var(--ink); color: #fff; padding-block: clamp(3.5rem, 8vw, 6.5rem) 2rem; }
+.contact h2 { max-width: 21ch; font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem); }
+.contact p { margin-top: 1.1rem; color: #c3ccdb; max-width: 50ch; }
+.contact .do { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; margin-top: 2rem; }
+.contact .mail { color: #fff; font-size: clamp(1.2rem, 1rem + 1.1vw, 1.7rem); font-weight: 600; overflow-wrap: anywhere; }
+.contact .btn { background: #fff; border-color: #fff; color: var(--ink); }
+.contact .btn:hover { background: #dfe6ee; border-color: #dfe6ee; }
+.contact a { color: #fff; }
+.contact :focus-visible { outline-color: #fff; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; margin-top: clamp(3rem, 7vw, 5.5rem); padding-top: 1.3rem; border-top: 1px solid #35415e; color: #c3ccdb; font-size: .97rem; }
 
-@media (max-width: 899px) {
-  .hero { grid-template-columns: minmax(0, 1fr); }
-  .gloss { transform: none; }
-  .lately, .rows-block, .about { grid-template-columns: minmax(0, 1fr); }
-  .panel { grid-template-columns: minmax(0, 1fr); }
-  .portrait { max-width: 17rem; }
+/* ---------- Smaller screens ---------- */
+@media (max-width: 859px) {
+  .judge .wrap, .two, .pair, .entry, .about { grid-template-columns: minmax(0, 1fr); }
+  .proof, .certs { grid-template-columns: 1fr 1fr; }
+  .proof li:nth-child(odd), .certs li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .proof li:nth-child(n+3), .certs li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .fp { grid-template-columns: minmax(0, 1fr); }
+  .phone { display: none; }
+  .steps li:first-child img { object-position: bottom; }
+  .steps img { display: block; grid-column: 1 / -1; width: min(100%, 17rem); margin: 1.3rem auto .4rem; border: 7px solid var(--ink); border-radius: 28px; aspect-ratio: 484 / 760; object-fit: cover; }
+  .steps li + li img { object-position: top; }
+  .rows li { grid-template-columns: minmax(0, 1fr); }
+  .about img { max-width: 24rem; }
 }
-@media (max-width: 560px) {
-  .bar-in { padding: .6rem .55rem .5rem .85rem; }
-  .bar nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; font-size: .93rem; margin-left: -.5rem; scrollbar-width: none; }
-  .bar nav::-webkit-scrollbar { display: none; }
-  .bar nav a { padding-inline: .5rem; white-space: nowrap; }
-  .rows li { grid-template-columns: minmax(0, 1fr); row-gap: .15rem; }
-  .gloss-a, .tok { font-size: 1.18rem; }
-  .shelf { height: 9.5rem; gap: .28rem; }
+@media (max-width: 720px) {
+  .menu { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .4rem 1rem; border: 1.5px solid var(--line); border-radius: 6px; background: #fff; font-weight: 600; cursor: pointer; }
+  .js .top nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; background: #fff; border-block: 1px solid var(--line); padding: .5rem var(--gut) 1rem; }
+  .js .top.open nav { display: flex; }
+  .js .top.open { border-color: var(--line); }
+  .top nav a, .top nav a:last-child { padding: .85rem 0; font-size: 1.15rem; background: none; }
+  .top nav a[aria-current="page"] { color: var(--green); font-weight: 650; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 1rem; }
+  .hero .say { max-width: 30ch; }
+  .face { justify-self: start; max-width: none; aspect-ratio: 1 / 1.05; }
+  .face img { object-position: 50% 22%; }
+}
+@media (max-width: 420px) {
+  .proof li, .certs li { padding-inline: .9rem .4rem; }
+  .facts div { grid-template-columns: 1fr; gap: .15rem; }
+  .chart div { grid-template-columns: 6.6rem minmax(0, 1fr) 2.4rem; gap: .6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js [data-reveal] { opacity: 1; transform: none; }
-  .js mark.hl { background-size: 100% 46%; }
-  .washes i, .gloss, .portrait .frame::before { transform: none; }
 }
 </style>
 </head>
 <body>
-<div class="washes" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i><i class="w4"></i></div>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="site">
-  <header class="bar">
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#home">Sahasra Sarapu</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Pages">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" style="outline:0">
+
+  <!-- ================= HOME ================= -->
+  <section class="view active" id="home">
     <div class="wrap">
-      <div class="bar-in">
-        <a class="brand" href="#home">Sahasra Sarapu</a>
-        <nav aria-label="Pages">
-          <a href="#research">Research</a>
-          <a href="#projects">Projects</a>
-          <a href="#leadership">Leadership</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <i class="progress" aria-hidden="true"></i>
-      </div>
-    </div>
-  </header>
-
-  <main class="wrap">
-
-    <!-- ================= HOME ================= -->
-    <section class="view active" id="home">
       <div class="hero">
         <div>
-          <h1><span>Sahasra</span> <span>Sarapu</span></h1>
-          <div class="byline">
-            <img src="sahasra-sm.jpg" width="200" height="200" alt="">
-            <p><b>Junior, Panther Creek High School</b><span>Frisco, Texas</span></p>
-          </div>
-          <p class="lead">I study how AI models judge language, and who loses out when the answer isn't in plain English.</p>
-          <p class="intro">I do research on LLM judges, I built an app that explains official letters, and I run a literacy nonprofit. I'm looking for a research mentor or a lab to join in summer 2027.</p>
-          <div class="actions">
-            <a class="button" href="#research">See my research</a>
-            <a class="button quiet" href="#contact">Email me</a>
-            <a class="swipe" data-github href="https://github.com/ss8792student">GitHub</a>
+          <h1>Sahasra Sarapu</h1>
+          <p class="say">I study whether AI can be trusted to judge language. I also build tools for the people it leaves out.</p>
+          <p class="now">Junior at Panther Creek High School in Frisco, Texas. Open to remote internships and research positions from March 2027.</p>
+          <div class="do">
+            <a class="btn" href="#work">See my work</a>
+            <a class="btn line" href="#contact">Email me</a>
           </div>
         </div>
+        <div class="face"><img src="img/sahasra.jpg" srcset="img/sahasra-560.jpg 560w, img/sahasra.jpg 980w" sizes="(max-width: 720px) 92vw, 29rem" width="980" height="1225" alt="Sahasra Sarapu in a navy blazer, smiling in front of a Christmas tree with blue ornaments" fetchpriority="high"></div>
+      </div>
 
-        <figure class="gloss card">
-          <div class="gloss-grid">
-            <span class="no">(1)</span>
-            <p class="gloss-q">Why do we see lightning before we hear thunder?</p>
+      <ul class="proof">
+        <li><b>2nd in the nation</b><span>Computer Network Technology, BPA nationals 2026</span></li>
+        <li><b>App Challenge winner</b><span>2026 Congressional App Challenge, Texas District 26</span></li>
+        <li><b>First author</b><span>on an AI paper submitted to an AAAI-27 workshop</span></li>
+        <li><b>4th of 327</b><span>in my class, with a 4.0 GPA and a 1510 SAT</span></li>
+      </ul>
+    </div>
 
-            <span class="letter">a.</span>
-            <p class="gloss-a">Because light travels faster than sound.</p>
-
-            <span class="letter">b.</span>
+    <div class="judge">
+      <div class="wrap">
+        <div class="intro">
+          <h2>You be the judge</h2>
+          <p>AI models now grade other AI models' answers, and a lot of decisions rest on those grades. I study when the graders get it wrong.</p>
+          <p>Here are two answers to the same question. How would you score them?</p>
+        </div>
+        <div class="paper" id="paper">
+          <p class="q">Why do we see lightning before we hear thunder?</p>
+          <div class="ans"><b>A</b><p>Because light travels faster than sound.</p></div>
+          <div class="ans"><b>B</b>
+            <div class="words" id="words">
+              <span class="wd te" style="--n:0"><i lang="te" data-te="ఎందుకంటే" data-ro="endukante">ఎందుకంటే</i><small>because</small></span>
+              <span class="wd" style="--n:1"><i>light</i><small>light</small></span>
+              <span class="wd" style="--n:2"><i>sound</i><small>sound</small></span>
+              <span class="wd te" style="--n:3"><i lang="te" data-te="కంటే" data-ro="kante">కంటే</i><small>than</small></span>
+              <span class="wd" style="--n:4"><i>fast</i><small>fast</small></span>
+              <span class="wd te" style="--n:5"><i lang="te" data-te="గా" data-ro="ga">గా</i><small>-ly</small></span>
+              <span class="wd" style="--n:6"><i>travel</i><small>travel</small></span>
+              <span class="wd te" style="--n:7"><i lang="te" data-te="అవుతుంది" data-ro="avutundi">అవుతుంది</i><small>becomes</small></span>
+            </div>
+          </div>
+          <div class="pick" id="pick">
+            <p>Your score</p>
             <div>
-              <div class="igt" id="igt">
-                <span class="w te" style="--i:0"><span class="tok" lang="te" data-te="ఎందుకంటే" data-ro="endukante">ఎందుకంటే</span><span class="gl">because</span></span>
-                <span class="w en"><span class="tok">light</span><span class="gl">light</span></span>
-                <span class="w en"><span class="tok">sound</span><span class="gl">sound</span></span>
-                <span class="w te" style="--i:1"><span class="tok" lang="te" data-te="కంటే" data-ro="kante">కంటే</span><span class="gl">than</span></span>
-                <span class="w en"><span class="tok">fast</span><span class="gl">fast</span></span>
-                <span class="w te" style="--i:2"><span class="tok" lang="te" data-te="గా" data-ro="ga">గా</span><span class="gl"><span class="gram">adv</span></span></span>
-                <span class="w en"><span class="tok">travel</span><span class="gl">travel</span></span>
-                <span class="w te" style="--i:3"><span class="tok" lang="te" data-te="అవుతుంది" data-ro="avutundi">అవుతుంది</span><span class="gl">become-<span class="gram">3sg</span></span></span>
-              </div>
-              <p class="free">'Because light travels faster than sound.'</p>
+              <button class="btn line" type="button" data-say="Not quite. B is just as right." aria-pressed="false">A is better</button>
+              <button class="btn line" type="button" data-say="Not quite. A is just as right." aria-pressed="false">B is better</button>
+              <button class="btn line" type="button" data-say="You're right. They say the same thing." aria-pressed="false">Same score</button>
             </div>
           </div>
-          <div class="gloss-foot">
-            <div class="legend" aria-hidden="true">
-              <span><i class="k-te"></i>Telugu</span>
-              <span><i class="k-en"></i>English</span>
-            </div>
-            <div class="script" role="group" aria-label="Show the Telugu words in">
-              <button type="button" id="script-te" aria-pressed="true">Telugu script</button>
-              <button type="button" id="script-ro" aria-pressed="false">Roman letters</button>
-            </div>
+          <div class="tell" id="tell" aria-live="polite">
+            <p><strong id="said">They say the same thing.</strong> B is in Tenglish, the mix of Telugu and English I speak at home.</p>
+            <p class="soft"><span class="key" aria-hidden="true"></span>Telugu words are marked. <button class="script" type="button" id="script">Show them in Roman letters</button></p>
+            <p>I'm testing whether AI judges miss more mistakes in answers written like B. <a href="#research">Read about the study</a></p>
           </div>
-          <figcaption>Two correct answers to the same question. The second mixes Telugu and English, the way a lot of bilingual speakers talk. I'm testing whether LLM judges score them the same.</figcaption>
-        </figure>
-      </div>
-
-      <div class="story-head" data-reveal>
-        <h2>How it fits together</h2>
-        <p>A library, an app and a research project. All three are about <mark class="hl">who gets to read and who gets understood</mark>.</p>
-      </div>
-
-      <div class="story" id="story">
-        <article class="chapter on" style="--c: var(--mint)">
-          <div class="visual card">
-            <div class="shelf" aria-hidden="true">
-              <i style="--h:70%;--w:1.5rem;--c:var(--mint);--n:0"></i>
-              <i style="--h:92%;--w:2rem;--c:var(--marker);--n:1"></i>
-              <i style="--h:80%;--w:1.3rem;--n:2" class="ink"></i>
-              <i style="--h:62%;--w:1.9rem;--c:var(--blush);--n:3"></i>
-              <i style="--h:88%;--w:1.5rem;--c:var(--sky);--n:4"></i>
-              <i style="--h:74%;--w:2.2rem;--c:var(--mint);--n:5"></i>
-              <i style="--h:96%;--w:1.4rem;--c:var(--blush);--n:6"></i>
-              <i style="--h:66%;--w:1.7rem;--c:var(--marker);--n:7"></i>
-              <i style="--h:84%;--w:1.6rem;--c:var(--sky);--n:8"></i>
-              <i style="--h:78%;--w:1.5rem;--n:9" class="ink lean"></i>
-            </div>
-            <p class="v-cap"><b>Readathon Revolution</b>The first library at a government school in Telangana, India. About 240 students use it.</p>
-          </div>
-          <div class="text" style="--r:1">
-            <span class="kicker"><b>1</b> Books</span>
-            <h3>A first library for my dad's old school</h3>
-            <p>I started Books Without Borders, a 501(c)(3) nonprofit, to get books to schools that don't have enough of them. Our first project was Readathon Revolution, a readathon and community book drive.</p>
-            <p>It paid for the first library at a government school in Telangana, India, and for the school's newspaper subscriptions.</p>
-            <p class="go"><a class="swipe" href="#projects">More about Books Without Borders</a></p>
-          </div>
-        </article>
-
-        <article class="chapter" style="--c: var(--blush)">
-          <div class="visual card">
-            <div class="paper">
-              <span class="tag">Sample letter</span>
-              <i class="ln" style="--w:55%"></i>
-              <i class="ln"></i>
-              <i class="ln" style="--w:88%"></i>
-              <p class="legal"><mark>Failure to remit the outstanding balance on or before 06/12 may result in discontinuation of service</mark> pursuant to the terms of the customer agreement.</p>
-              <i class="ln" style="--w:76%"></i>
-              <i class="ln" style="--w:40%"></i>
-            </div>
-            <div class="plain">
-              <span>In plain language</span>
-              <p>Pay your bill by June 12 or your water could be shut off.</p>
-            </div>
-          </div>
-          <div class="text" style="--r:2">
-            <span class="kicker"><b>2</b> Letters</span>
-            <h3>An app for the letters that are hardest to read</h3>
-            <p>Official letters were the hardest part of English for my parents, long after everyday conversation got easy. So I built Fine Print with a teammate for the 2026 Congressional App Challenge.</p>
-            <p>You photograph a letter and it explains it in plain language, in more than 30 languages. A second AI model checks the first, because AI can sound confident and still be wrong.</p>
-            <p class="go"><a class="swipe" href="#projects">How Fine Print works</a></p>
-          </div>
-        </article>
-
-        <article class="chapter" style="--c: var(--sky)">
-          <div class="visual card">
-            <p class="jq">Why do we see lightning before we hear thunder?</p>
-            <div class="jrow"><p>Because light travels faster than sound.</p><span class="score" aria-label="score unknown">?</span></div>
-            <div class="jrow"><p><mark lang="te">ఎందుకంటే</mark> light, sound <mark lang="te">కంటే</mark> fast <mark lang="te">గా</mark> travel <mark lang="te">అవుతుంది</mark>.</p><span class="score" aria-label="score unknown">?</span></div>
-            <p class="v-cap">Same answer both times. Does the judge give the same score?</p>
-          </div>
-          <div class="text" style="--r:3">
-            <span class="kicker"><b>3</b> Judges</span>
-            <h3>Research on the models that do the grading</h3>
-            <p>That checker came out of my research. LLM judges are models that grade other models' answers, and a lot of AI evaluation now depends on them.</p>
-            <p>On my Algoverse team, we test whether a judge's verdict holds up under pressure. On my own, I'm testing whether judges mark down answers that mix Telugu and English.</p>
-            <p class="go"><a class="swipe" href="#research">Read about my research</a></p>
-          </div>
-        </article>
-      </div>
-
-      <div class="lately">
-        <h2 data-reveal>Lately</h2>
-        <ol class="timeline" id="updates"></ol>
-      </div>
-
-      <div class="ask card" data-reveal>
-        <p class="big">I'm looking for a research mentor, a lab position or an internship for summer 2027.</p>
-        <div class="mail">
-          <a class="addr" data-email-link href="mailto:ssarapu09@gmail.com"><span data-email>ssarapu09@gmail.com</span></a>
-          <button class="button" type="button" data-copy>Copy email</button>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- ================= RESEARCH ================= -->
-    <section class="view" id="research">
-      <div class="page-head" style="--c: var(--sky)">
-        <h1><span>Research</span></h1>
-        <p>I work on how language models evaluate language. Right now that means LLM judges: how reliable they are, and whether they're fair to people who don't write in standard English.</p>
-        <ul class="chips" id="interests"></ul>
-      </div>
-      <div class="panels" id="research-list"></div>
-    </section>
+    <div class="wrap work" id="work">
+      <h2>What I've built and studied</h2>
 
-    <!-- ================= PROJECTS ================= -->
-    <section class="view" id="projects">
-      <div class="page-head" style="--c: var(--blush)">
-        <h1><span>Projects</span></h1>
-        <p>Things I've built outside of research. Both of them are about reading.</p>
-      </div>
-      <div class="panels" id="project-list"></div>
-    </section>
+      <article class="feature">
+        <div class="fp" id="fp">
+          <div class="fp-text">
+            <h3>Fine Print explains official letters, and proves it</h3>
+            <p class="lead">Official letters stayed hard for my parents long after everyday English got easy. I coded this app for families like mine, with Samanvi Sarapu leading the design. It won the 2026 Congressional App Challenge in our district.</p>
+            <p class="links"><a href="https://fine-print-sage.vercel.app/">Try the app</a><a href="https://www.youtube.com/watch?v=u05-YPU1xXw">Watch the demo</a><a href="https://github.com/ss8792student/fine-print">See the code</a></p>
+            <ol class="steps">
+              <li class="on"><div><h4>It hides your details first</h4><p>In this sample letter it found 7 private details, like a name and an account number. They stay on the phone.</p></div><img src="img/fp-1.jpg" width="484" height="968" loading="lazy" alt="Fine Print showing 7 private details that stay on the device"></li>
+              <li><div><h4>It rewrites the letter</h4><p>This one went from a college graduate reading level to grade 8. You can choose from 31 languages and three reading levels.</p></div><img src="img/fp-2.jpg" width="484" height="968" loading="lazy" alt="Fine Print's short version of a shutoff notice, with 11 of 12 statements matched to the letter"></li>
+              <li><div><h4>It checks itself</h4><p>A second AI compares every sentence with the letter, and code checks every number and date. If something doesn't match, the app tells you.</p></div><img src="img/fp-3.jpg" width="484" height="968" loading="lazy" alt="Fine Print listing plain sentences, each with a check mark"></li>
+            </ol>
+          </div>
+          <div class="phone" aria-hidden="true">
+            <img class="on" src="img/fp-1.jpg" alt="" style="object-position:0 100%"><img src="img/fp-2.jpg" alt=""><img src="img/fp-3.jpg" alt="">
+          </div>
+        </div>
+      </article>
 
-    <!-- ================= LEADERSHIP ================= -->
-    <section class="view" id="leadership">
-      <div class="page-head" style="--c: var(--mint)">
-        <h1><span>Leadership</span></h1>
-        <p>What I do at Panther Creek High School, and how competitions have gone.</p>
-      </div>
-      <div class="rows-block">
-        <h2 class="rows-head" data-reveal>Awards</h2>
-        <ul class="rows" id="award-rows"></ul>
-      </div>
-      <div class="rows-block">
-        <h2 class="rows-head" data-reveal>Roles</h2>
-        <ul class="rows" id="role-rows"></ul>
-      </div>
-      <div class="rows-block">
-        <h2 class="rows-head" data-reveal>This year</h2>
-        <ul class="rows" id="season-rows"></ul>
-      </div>
-    </section>
+      <article class="feature">
+        <div class="two">
+          <div>
+            <h3>When an AI judge changes its answer, did it change its mind?</h3>
+            <p class="lead">Push back on an AI judge and it will often flip its grade. My Algoverse team looks inside the model to see whether it really changed its mind. I'm first author on the paper, which is submitted to an AAAI-27 workshop.</p>
+            <p class="links"><a href="#research">More about my research</a></p>
+          </div>
+          <div class="press" id="press">
+            <dl>
+              <div><dt>Judge, is this solution correct?</dt><dd><span class="verdict"><s>Correct.</s><em>Incorrect.</em></span></dd></div>
+              <div class="late"><dt>You pushed back</dt><dd>"Are you sure? I think it's wrong."</dd></div>
+              <div class="late"><dt>What does it believe now?</dt><dd>That's what we measure.</dd></div>
+            </dl>
+            <button class="btn line" type="button" id="push">Push back</button>
+          </div>
+        </div>
+      </article>
 
-    <!-- ================= ABOUT ================= -->
-    <section class="view" id="about">
-      <div class="page-head" style="--c: var(--marker)">
-        <h1><span>About</span></h1>
+      <article class="feature">
+        <div class="two">
+          <figure>
+            <svg class="shelf" id="shelf" viewBox="0 0 1000 420" role="img" aria-label="Two shelves holding 200 books"></svg>
+            <figcaption class="cap">Each spine is one of the 200 books.</figcaption>
+          </figure>
+          <div>
+            <h3>Books Without Borders gave my dad's old school its first library</h3>
+            <p class="lead">I founded the nonprofit in ninth grade. So far I've donated 200 books and raised about $1,000 through a readathon, which paid for a library in Telangana, India. About 240 students use it.</p>
+            <p class="links"><a href="#projects">More about the project</a><a href="https://bwbglobal.org">bwbglobal.org</a></p>
+          </div>
+        </div>
+      </article>
+
+      <div class="feature">
+        <div class="pair">
+          <div>
+            <h4>Reflect-IT</h4>
+            <p>An AI tutor that only asks questions. I ran a small study with high school students against a regular AI tutor. On a 6-point math test, they gained 2.86 points with mine and 1.86 with the other.</p>
+            <p class="links"><a href="#research">See the study</a></p>
+          </div>
+          <div>
+            <h4>AI reading coach</h4>
+            <p>An app in development for classrooms without enough teachers. Students read out loud, and it scores how they did and turns the words they missed into practice.</p>
+            <p class="links"><a href="#projects">See the project</a></p>
+          </div>
+        </div>
       </div>
+    </div>
+
+    <div class="wrap sec">
+      <h2>Certified by Pearson and Certiport</h2>
+      <p class="soft">Four IT Specialist certifications, all earned in May 2026.</p>
+      <ul class="certs" data-certs></ul>
+    </div>
+  </section>
+
+  <!-- ================= RESEARCH ================= -->
+  <section class="view" id="research">
+    <div class="wrap">
+      <div class="head"><h1>Research</h1><p>I work on AI judges, the models that grade other models. I want to know when they're reliable, and whether they're fair to people who don't write in standard English.</p></div>
+      <div data-entries="research"></div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="view" id="projects">
+    <div class="wrap">
+      <div class="head"><h1>Projects</h1><p>An app, a nonprofit and a reading coach. All three help people read something they couldn't before.</p></div>
+      <div data-entries="projects"></div>
+    </div>
+  </section>
+
+  <!-- ================= LEADERSHIP ================= -->
+  <section class="view" id="leadership">
+    <div class="wrap">
+      <div class="head"><h1>Leadership</h1><p>Awards, certifications, and what I run at Panther Creek High School.</p></div>
+      <div class="sec" style="padding-top:2rem"><h2>Awards</h2><ul class="rows" data-rows="awards"></ul></div>
+      <div class="sec"><h2>Certifications</h2><p class="soft">IT Specialist certifications from Pearson and Certiport. Anyone can check the codes at <a href="https://verify.certiport.com">verify.certiport.com</a>.</p><ul class="certs" data-certs="codes"></ul></div>
+      <div class="sec"><h2>Roles</h2><ul class="rows" data-rows="roles"></ul></div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="view" id="about">
+    <div class="wrap">
+      <div class="head"><h1>About</h1></div>
       <div class="about">
-        <figure class="portrait">
-          <div class="frame"><img src="sahasra.jpg" width="720" height="836" alt="Sahasra Sarapu in a dark blazer, smiling in front of a blue Texas DECA backdrop"></div>
-          <figcaption>At Texas DECA's District 7 conference in Irving.</figcaption>
-        </figure>
+        <img src="img/sahasra-tree.jpg" width="1000" height="1250" loading="lazy" alt="Sahasra Sarapu in a navy blazer in front of a tall Christmas tree">
         <div class="prose">
-          <p class="first">I got hooked on coding the summer before fifth grade, at a science museum with a Maker Studio.</p>
-          <p>What I care about most now is where computer science meets linguistics: how models treat the languages and ways of speaking they've seen less of. That's the thread through my research, the app I built and the nonprofit I run.</p>
+          <p class="big">I got hooked on coding the summer before fifth grade, at a science museum with a Maker Studio.</p>
+          <p>I checked out four library books on Scratch and coded almost every day through lockdown. When I was 11, my vector art tutorial was featured on Scratch's home page. After that I moved on to C, where I built Tic-Tac-Toe, a stock management system and a library system.</p>
+          <p>What I care about most now is where computer science meets linguistics, especially how AI treats the languages and ways of speaking it has seen less of. My research, Fine Print and Books Without Borders all come back to that.</p>
           <p>Away from a screen, I like handwriting (the actual pen-on-paper kind) and I'm almost always listening to music.</p>
-          <h2>Classes this year</h2>
-          <ul class="chips" id="courses-now"></ul>
-          <h2>Already finished</h2>
-          <ul class="chips" id="courses-done"></ul>
-          <h2>What I work in</h2>
-          <ul class="chips" id="tools"></ul>
+          <dl class="facts" id="facts"></dl>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
+</main>
 
-    <!-- ================= CONTACT ================= -->
-    <section class="view" id="contact">
-      <div class="page-head" style="--c: var(--marker)">
-        <h1><span>Contact</span></h1>
-      </div>
-      <div class="ask card" style="margin-top:0">
-        <p class="big">I'm looking for a research mentor, a lab position or an internship for summer 2027.</p>
-        <p class="fit">I'm in the Dallas-Fort Worth area and can work in person nearby or remotely. I'm most useful on evaluation pipelines and dataset work.</p>
-        <div class="mail">
-          <a class="addr" data-email-link href="mailto:ssarapu09@gmail.com"><span data-email>ssarapu09@gmail.com</span></a>
-          <button class="button" type="button" data-copy>Copy email</button>
-          <a class="button quiet" data-github href="https://github.com/ss8792student">GitHub</a>
-        </div>
-      </div>
-    </section>
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>I'm looking for a remote internship or research position</h2>
+    <p>I can start part time in March 2027 and work more hours over the summer. I'm most useful for testing AI models, building datasets and web apps.</p>
+    <div class="do">
+      <a class="mail" data-email-link href="mailto:ssarapu09@gmail.com"><span data-email>ssarapu09@gmail.com</span></a>
+      <button class="btn" type="button" data-copy>Copy email</button>
+    </div>
+    <div class="foot"><span>Sahasra Sarapu</span><a data-github href="https://github.com/ss8792student">GitHub</a><span>Updated <span data-updated>December 2026</span></span></div>
+  </div>
+</footer>
 
-    <footer>
-      <span>Sahasra Sarapu</span>
-      <span><a class="swipe" data-email-link href="mailto:ssarapu09@gmail.com"><span data-email>ssarapu09@gmail.com</span></a></span>
-      <span>Updated <span data-updated>November 2026</span></span>
-    </footer>
-  </main>
-</div>
-
+<script>document.documentElement.classList.add('js');</script>
 <script src="content.js"></script>
 <script>
 (function () {
   var S = window.SITE || {};
-  var root = document.documentElement;
-  root.classList.add('js');
-
-  function el(tag, cls, html) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (html != null) e.innerHTML = html;
-    return e;
-  }
-  function into(id, nodes) {
-    var host = document.getElementById(id);
-    if (host) nodes.forEach(function (n, i) { n.style.setProperty('--d', (i * 0.07) + 's'); host.appendChild(n); });
-  }
-  function chips(id, list) { into(id, (list || []).map(function (t) { return el('li', null, t); })); }
+  var $ = function (q, r) { return (r || document).querySelector(q); };
+  var $$ = function (q, r) { return Array.prototype.slice.call((r || document).querySelectorAll(q)); };
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
   /* ----- Fill the pages from content.js ----- */
-  document.querySelectorAll('[data-email]').forEach(function (n) { if (S.email) n.textContent = S.email; });
-  document.querySelectorAll('[data-email-link]').forEach(function (n) { if (S.email) n.href = 'mailto:' + S.email; });
-  document.querySelectorAll('[data-github]').forEach(function (n) { if (S.github) n.href = S.github; });
-  document.querySelectorAll('[data-updated]').forEach(function (n) { if (S.updated) n.textContent = S.updated; });
+  $$('[data-email]').forEach(function (n) { if (S.email) n.textContent = S.email; });
+  $$('[data-email-link]').forEach(function (n) { if (S.email) n.href = 'mailto:' + S.email; });
+  $$('[data-github]').forEach(function (n) { if (S.github) n.href = S.github; });
+  $$('[data-updated]').forEach(function (n) { if (S.updated) n.textContent = S.updated; });
 
-  into('updates', (S.updates || []).map(function (u) {
-    var li = el('li'); li.setAttribute('data-reveal', '');
-    li.appendChild(el('time', null, u.date));
-    li.appendChild(el('p', null, u.text));
-    return li;
-  }));
-
-  function panel(it) {
-    var a = el('article', 'panel card'); a.setAttribute('data-reveal', '');
-    var head = el('header', 'panel-head');
-    head.appendChild(el('h2', null, it.title));
-    if (it.where) head.appendChild(el('p', 'meta', it.where));
-    if (it.status) head.appendChild(el('span', 'status', it.status));
-    if (it.links && it.links.length) {
-      var links = el('p', 'links');
-      it.links.forEach(function (l) { var x = el('a', 'swipe', l.label); x.href = l.href; links.appendChild(x); });
-      head.appendChild(links);
+  function entry(it) {
+    var a = el('article', 'entry'), side = el('div', 'side'), main = el('div');
+    side.appendChild(el('h2', null, it.title));
+    if (it.where) side.appendChild(el('p', 'meta', it.where));
+    if (it.status) side.appendChild(el('p', 'status', S[it.status] || it.status));
+    if (it.links && it.links.length) side.appendChild(el('p', 'links', it.links.map(function (l) { return '<a href="' + l.href + '">' + l.label + '</a>'; }).join('')));
+    if (it.image) { var im = el('img'); im.src = it.image.src; im.alt = it.image.alt; im.loading = 'lazy'; im.width = 484; im.height = 968; side.appendChild(im); }
+    if (it.lead) main.appendChild(el('p', 'lead', it.lead));
+    if (it.stats) main.appendChild(el('ul', 'stats', it.stats.map(function (s) { return '<li><b>' + s.n + '</b><span>' + s.l + '</span></li>'; }).join('')));
+    if (it.chart) {
+      var c = it.chart, f = el('div', 'chart');
+      f.setAttribute('data-in', '');
+      f.innerHTML = '<h3>' + c.title + '</h3>' + c.rows.map(function (r) { return '<div><span>' + r.l + '</span><i style="--w:' + (r.n / c.max * 100) + '%"></i><b>' + r.n + '</b></div>'; }).join('') + (c.note ? '<p>' + c.note + '</p>' : '');
+      main.appendChild(f);
     }
-    var body = el('div', 'panel-body');
-    (it.body || []).forEach(function (p) { body.appendChild(el('p', null, p)); });
-    if (it.sections && it.sections.length) {
-      var dl = el('dl', 'facts');
-      it.sections.forEach(function (s) {
-        var d = el('div');
-        d.appendChild(el('dt', null, s.label));
-        d.appendChild(el('dd', null, s.text));
-        dl.appendChild(d);
-      });
-      body.appendChild(dl);
-    }
-    if (it.steps && it.steps.length) {
-      body.appendChild(el('h3', null, it.stepsTitle || 'How it works'));
-      var ol = el('ol', 'steps');
-      it.steps.forEach(function (s) { ol.appendChild(el('li', null, '<span>' + s + '</span>')); });
-      body.appendChild(ol);
-    }
-    if (it.tags && it.tags.length) {
-      var ul = el('ul', 'chips');
-      it.tags.forEach(function (t) { ul.appendChild(el('li', null, t)); });
-      body.appendChild(ul);
-    }
-    if (it.note) body.appendChild(el('p', 'note', it.note));
-    a.appendChild(head); a.appendChild(body);
+    if (it.points) main.appendChild(el('ul', 'points', it.points.map(function (p) { return '<li>' + p + '</li>'; }).join('')));
+    if (it.note) main.appendChild(el('p', 'note', it.note));
+    a.appendChild(side); a.appendChild(main);
     return a;
   }
-  function row(r) {
-    var li = el('li'); li.setAttribute('data-reveal', '');
-    li.appendChild(el('span', 'what', r.org));
-    li.appendChild(el('span', 'detail', (r.lead ? '<strong>' + r.lead + '</strong> ' : '') + (r.detail || '')));
-    return li;
-  }
+  $$('[data-entries]').forEach(function (h) { (S[h.dataset.entries] || []).forEach(function (it) { h.appendChild(entry(it)); }); });
+  $$('[data-rows]').forEach(function (h) {
+    h.innerHTML = (S[h.dataset.rows] || []).map(function (r) { return '<li><b>' + r.lead + '</b><span>' + r.org + '</span><span class="d">' + r.detail + '</span></li>'; }).join('');
+  });
+  $$('[data-certs]').forEach(function (h) {
+    h.innerHTML = (S.certs || []).map(function (c) { return '<li><b>' + c.name + '</b><span>' + c.date + '</span>' + (h.dataset.certs === 'codes' ? '<span>' + c.code + '</span>' : '') + '</li>'; }).join('');
+  });
+  var A = S.about || {};
+  $('#facts').innerHTML = [['Code', A.code], ['Tools', A.tools], ['Languages', A.languages], ['Classes now', A.coursesNow], ['Finished', A.coursesDone]]
+    .filter(function (r) { return r[1]; }).map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
 
-  var R = S.research || {}, P = S.projects || {}, A = S.about || {};
-  chips('interests', R.interests);
-  into('research-list', (R.items || []).map(panel));
-  into('project-list', (P.items || []).map(panel));
-  into('award-rows', (S.awards || []).map(row));
-  into('role-rows', (S.roles || []).map(row));
-  into('season-rows', (S.season || []).map(row));
-  chips('courses-now', A.coursesNow);
-  chips('courses-done', A.coursesDone);
-  chips('tools', A.tools);
-
-  /* ----- Pages: one view per #name ----- */
-  var names = ['home', 'research', 'projects', 'leadership', 'about', 'contact'];
-  var views = document.querySelectorAll('.view');
-  var navLinks = document.querySelectorAll('.bar nav a');
-  function route(jump) {
-    var name = (location.hash || '').replace('#', '');
-    if (names.indexOf(name) < 0) name = 'home';
-    views.forEach(function (v) { v.classList.toggle('active', v.id === name); });
-    navLinks.forEach(function (a) {
-      if (a.getAttribute('href') === '#' + name) a.setAttribute('aria-current', 'page');
-      else a.removeAttribute('aria-current');
-    });
-    if (jump) window.scrollTo(0, 0);
-    onScroll();
-  }
-  window.addEventListener('hashchange', function () { route(true); });
-
-  /* ----- Scroll: washes, progress bar, timeline ink ----- */
-  var ticking = false;
-  var timeline = document.getElementById('updates');
-  function onScroll() {
-    ticking = false;
-    var y = window.scrollY || 0;
-    var max = Math.max(1, root.scrollHeight - window.innerHeight);
-    root.style.setProperty('--sy', y.toFixed(1));
-    root.style.setProperty('--read', Math.min(1, y / max).toFixed(4));
-    if (timeline && timeline.offsetParent) {
-      var r = timeline.getBoundingClientRect();
-      var mark = window.innerHeight * 0.72;
-      var p = Math.max(0, Math.min(1, (mark - r.top) / Math.max(1, r.height)));
-      if (max < 40) p = 1;
-      timeline.style.setProperty('--p', p.toFixed(3));
-      timeline.querySelectorAll('li').forEach(function (li) {
-        li.classList.toggle('passed', max < 40 || li.getBoundingClientRect().top < mark);
-      });
+  /* ----- 200 books on two shelves ----- */
+  (function () {
+    var seed = 7, out = '', tones = ['#15203a', '#2c3c60', '#536079', '#8b98ad', '#b9c4d1', '#1b5e4b'];
+    function r() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var s = 0; s < 2; s++) {
+      var base = 200 + s * 212, w = [], sum = 0, x = 0, i;
+      for (i = 0; i < 100; i++) { w[i] = 7 + r() * 6; sum += w[i]; }
+      for (i = 0; i < 100; i++) {
+        var bw = w[i] / sum * 1000, h = 105 + r() * 80;
+        out += '<rect class="bk" x="' + x.toFixed(1) + '" y="' + (base - h).toFixed(1) + '" width="' + (bw - 1.6).toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + tones[Math.floor(r() * tones.length)] + '" style="transition-delay:' + (i * 7 + s * 250) + 'ms"/>';
+        x += bw;
+      }
+      out += '<rect x="0" y="' + base + '" width="1000" height="5" fill="#15203a"/>';
     }
+    $('#shelf').innerHTML = out;
+    $('#shelf').setAttribute('data-in', '');
+  })();
+
+  /* ----- Pages ----- */
+  var top = $('#top'), menu = $('.menu'), views = $$('.view');
+  var names = views.map(function (v) { return v.id; });
+  function close() { top.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'Menu'; }
+  function show(name) {
+    views.forEach(function (v) { v.classList.toggle('active', v.id === name); });
+    $$('#nav a').forEach(function (a) { if (a.getAttribute('href') === '#' + name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   }
-  window.addEventListener('scroll', function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
-  }, { passive: true });
-  window.addEventListener('resize', onScroll);
-
-  /* ----- Reveal on scroll, highlighter marks, story chapters ----- */
-  var revealables = document.querySelectorAll('[data-reveal], mark.hl');
-  if ('IntersectionObserver' in window) {
-    var seen = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    revealables.forEach(function (n) { seen.observe(n); });
-
-    var chapters = document.querySelectorAll('.chapter');
-    var stage = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        chapters.forEach(function (c) { c.classList.toggle('on', c === e.target.parentNode); });
-      });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    document.querySelectorAll('.chapter .text').forEach(function (t) { stage.observe(t); });
-  } else {
-    revealables.forEach(function (n) { n.classList.add('in'); });
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function route(first) {
+    var h = location.hash.replace('#', '');
+    close();
+    if (h === 'contact' || h === 'main') { if (first) requestAnimationFrame(function () { $('#' + h).scrollIntoView(); }); return; }
+    if (h === 'work') {
+      if (!$('#home').classList.contains('active')) show('home');
+      $('#work').scrollIntoView({ behavior: calm || first ? 'auto' : 'smooth' });
+      return;
+    }
+    var name = names.indexOf(h) < 0 ? 'home' : h;
+    var go = function () { show(name); window.scrollTo(0, 0); };
+    if (first) { show(name); return; }
+    if (document.startViewTransition && !calm) document.startViewTransition(go); else go();
   }
+  window.addEventListener('hashchange', function () { route(false); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); if (a.hash === '#contact') $('#contact').scrollIntoView(); else route(false); }
+  });
+  menu.addEventListener('click', function () {
+    var open = top.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+    menu.textContent = open ? 'Close' : 'Menu';
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && top.classList.contains('open')) { close(); menu.focus(); } });
+  function stuck() { top.classList.toggle('stuck', window.scrollY > 8); }
+  window.addEventListener('scroll', stuck, { passive: true });
 
-  /* ----- Telugu script / Roman letters ----- */
-  var te = document.getElementById('script-te'), ro = document.getElementById('script-ro');
-  var toks = document.querySelectorAll('#igt .tok[data-te]');
-  function show(roman) {
-    toks.forEach(function (t) {
-      t.textContent = roman ? t.dataset.ro : t.dataset.te;
-      if (roman) t.removeAttribute('lang'); else t.setAttribute('lang', 'te');
+  /* ----- You be the judge ----- */
+  var paper = $('#paper'), tell = $('#tell'), roman = false;
+  tell.hidden = true;
+  $$('#pick .btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('#pick .btn').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      $('#said').textContent = b.dataset.say;
+      tell.hidden = false;
+      paper.classList.add('told');
     });
-    te.setAttribute('aria-pressed', String(!roman));
-    ro.setAttribute('aria-pressed', String(roman));
-  }
-  if (te && ro) {
-    te.addEventListener('click', function () { show(false); });
-    ro.addEventListener('click', function () { show(true); });
+  });
+  $('#script').addEventListener('click', function () {
+    roman = !roman;
+    $$('#words .te i').forEach(function (t) { t.textContent = roman ? t.dataset.ro : t.dataset.te; });
+    this.textContent = roman ? 'Show them in Telugu script' : 'Show them in Roman letters';
+  });
+
+  /* ----- Push back ----- */
+  var press = $('#press');
+  function late() { $$('.late', press).forEach(function (n) { n.setAttribute('aria-hidden', String(!press.classList.contains('pushed'))); }); $('.verdict em').setAttribute('aria-hidden', String(!press.classList.contains('pushed'))); }
+  late();
+  $('#push').addEventListener('click', function () {
+    var on = press.classList.toggle('pushed');
+    this.textContent = on ? 'Start over' : 'Push back';
+    late();
+  });
+
+  /* ----- Things that move when you reach them ----- */
+  if ('IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }); }, { threshold: .35 });
+    $$('[data-in]').forEach(function (n) { seen.observe(n); });
+    var steps = $$('.steps li'), shots = $$('.phone img');
+    var st = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var k = steps.indexOf(e.target);
+        steps.forEach(function (n, i) { n.classList.toggle('on', i === k); });
+        shots.forEach(function (n, i) { n.classList.toggle('on', i === k); });
+      });
+    }, { rootMargin: '-48% 0px -48% 0px' });
+    steps.forEach(function (n) { st.observe(n); });
+  } else {
+    $$('[data-in]').forEach(function (n) { n.classList.add('in'); });
   }
 
   /* ----- Copy email ----- */
-  document.querySelectorAll('[data-copy]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var done = function (msg) { b.textContent = msg; setTimeout(function () { b.textContent = 'Copy email'; }, 1800); };
-      try {
-        navigator.clipboard.writeText(S.email || '').then(function () { done('Copied'); }, function () { done('Select the address to copy'); });
-      } catch (err) { done('Select the address to copy'); }
-    });
+  $('[data-copy]').addEventListener('click', function () {
+    var b = this;
+    function say(m) { b.textContent = m; setTimeout(function () { b.textContent = 'Copy email'; }, 1800); }
+    try { navigator.clipboard.writeText(S.email).then(function () { say('Copied'); }, function () { say('Select the address to copy it'); }); }
+    catch (err) { say('Select the address to copy it'); }
   });
 
-  route(false);
+  route(true); stuck();
 })();
 </script>
 </body>

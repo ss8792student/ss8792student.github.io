@@ -1,144 +1,181 @@
 /*
   CONTENT FOR SAHASRA'S SITE
 
-  This is the only file you need to touch to add things.
-  Every list below is a set of entries inside [ ... ]. To add one, copy an
-  existing entry (from its opening { to its closing }, plus the comma),
-  paste it where you want it to appear, and change the words.
+  This file fills the Research, Projects, Leadership and About pages, plus the
+  email address, GitHub link and "Updated" date everywhere. The home page
+  words are in index.html, inside <section id="home">.
+
+  To add something, copy an existing entry (from its opening { to its
+  closing }, plus the comma), paste it where you want it, and change the words.
 
   Rules that keep it from breaking:
     - Keep the quotes around text. If your text has a " in it, write \" instead.
     - Entries in a list are separated by commas.
     - You can use <a href="...">link text</a> inside any text.
 
-  What lives where:
-    updates    the "Lately" list on the home page (newest first)
-    research   the Research page
-    projects   the Projects page
-    awards     the Leadership page, top list
-    roles      the Leadership page, second list
-    season     the Leadership page, "This year" list
-    about      the About page
+  An entry in research or projects can have:
+    title, where, status, lead      plain text
+    stats    [{ n: "31", l: "languages" }]    big numbers
+    points   ["...", "..."]                   the bullet list
+    chart    { title, max, rows: [{ l, n }], note }
+    note     small print at the end
+    links    [{ label, href }]
 */
 
 window.SITE = {
 
   email: "ssarapu09@gmail.com",
   github: "https://github.com/ss8792student",
-  updated: "November 2026",
+  updated: "December 2026",
 
-  /* ---------- Home page: "Lately" ---------- */
-  updates: [
-    { date: "Nov 2026", text: "Started my own study of how LLM judges score answers that mix Telugu and English." },
-    { date: "Nov 2026", text: "Became co-service coordinator for my school's National Honor Society chapter." },
-    { date: "Oct 2026", text: "Submitted Fine Print to the Congressional App Challenge." },
-    { date: "Fall 2026", text: "Joined a research team in the Algoverse AI Research Program." },
-    { date: "2026", text: "Placed 2nd in the nation in Computer Network Technology at the BPA National Leadership Conference." }
-  ],
+  /* When the AAAI workshop answers, change this one line. It shows on the
+     Research page. The home page has it too: search index.html for "AAAI". */
+  ajrsStatus: "Submitted to an AAAI-27 workshop, decision pending",
 
   /* ---------- Research page ---------- */
-  research: {
-    interests: [
-      "LLM-as-judge reliability",
-      "Multilingual evaluation",
-      "Code-switching",
-      "Lower-resource languages"
-    ],
-    items: [
-      {
-        title: "Does a judge's belief outlast its verdict under pressure?",
-        where: "Algoverse AI Research Program, team project, fall 2026",
-        status: "Paper in preparation",
-        sections: [
-          { label: "The question", text: "When an LLM judge gets pushed into changing its verdict, did it change its mind, or only its answer? We pressure a judge until it flips, then check whether its original preference is still there." },
-          { label: "Why it matters", text: "LLM judges now score benchmarks and other models' answers. If a judge gives in to pressure, the scores built on it are hard to trust." },
-          { label: "My part", text: "I own the data track: the datasets and test conditions, the preregistration, and sections of the paper. I also keep the record of the exact software environment we ran, so the results can be reproduced. Everything goes into the team repo through pull requests that our mentor reviews, and the experiments run on Kaggle." },
-          { label: "Where it stands", text: "We're writing the paper now and plan to submit it to a workshop." }
+  research: [
+    {
+      title: "Does a judge's belief outlast its verdict under pressure?",
+      where: "Algoverse AI Research Program, first author, fall 2026 to now",
+      status: "ajrsStatus",
+      lead: "Push back on an AI judge and it will often change its grade. We test whether it changed its mind, or only its answer.",
+      points: [
+        "Built the code that runs the judge's first verdicts and records what's happening inside the model as it decides.",
+        "Trained probes on those recordings. A probe is a small model that reads whether the judge seems to know an answer is right, whatever it says out loud.",
+        "Ran a share of the main experiment on Kaggle GPUs, with the analysis plan written down before the results came in.",
+        "Wrote the abstract and the section on probes. I work with three other students and our mentor."
+      ],
+      links: []
+    },
+    {
+      title: "Do AI judges miss more mistakes in Tenglish?",
+      where: "Independent study, November 2026 to now",
+      status: "Pilot in progress",
+      lead: "Tenglish is the mix of Telugu and English I speak at home. I'm testing whether an AI judge gets worse at catching a wrong answer when it's written that way.",
+      stats: [
+        { n: "320", l: "draft test answers" },
+        { n: "40", l: "school questions" },
+        { n: "4", l: "versions of each, from English to Telugu" }
+      ],
+      points: [
+        "Every correct answer has a twin with one mistake planted in it, so I can measure what the judge misses.",
+        "Native Telugu speakers check the Telugu before any result counts.",
+        "The pilot is small on purpose. If it holds up, the full study tests more judges."
+      ],
+      links: []
+    },
+    {
+      title: "Reflect-IT: a study partner that only asks questions",
+      where: "Independent study, November 2025 to February 2026",
+      status: "Study and paper finished",
+      lead: "Most AI tutors hand over the answer. I built one that acts like a confused classmate, so you have to do the explaining, and tested it against a regular AI tutor with high school students.",
+      chart: {
+        title: "Average points gained on a 6-point math test",
+        max: 6,
+        rows: [
+          { l: "Reflect-IT", n: 2.86 },
+          { l: "Regular AI tutor", n: 1.86 }
         ],
-        links: []
+        note: "Seven students per group in each subject, so this is a first look and not proof. Gains in science and history were about the same with both tutors."
       },
-      {
-        title: "Do LLM judges mark down answers that mix Telugu and English?",
-        where: "Independent project, started November 2026",
-        status: "Just started",
-        sections: [
-          { label: "The question", text: "If two answers are equally correct and one of them mixes Telugu and English, does an LLM judge score it lower?" },
-          { label: "Why it matters", text: "A lot of bilingual people mix languages when they talk and type. If judges mark that down, the same content gets a worse score because of how it was said." },
-          { label: "The plan", text: "Matched answer pairs where the content stays fixed and only the language mix changes. Several judge models score each pair, and I compare the scores within each pair." },
-          { label: "Where it stands", text: "I'm working out the study design. The goal is a four-page workshop paper in six to eight weeks, run on Kaggle's free GPUs or a small API budget." }
-        ],
-        links: []
-      }
-    ]
-  },
+      points: [
+        "Built the tutor in Python with Streamlit and the Gemini API.",
+        "Ran it in science, math and history, with a test before and after and a survey at the end.",
+        "Analyzed the results and wrote the paper."
+      ],
+      links: [{ label: "Code on GitHub", href: "https://github.com/ss8792student/Reflect-IT" }]
+    }
+  ],
 
   /* ---------- Projects page ---------- */
-  projects: {
-    items: [
-      {
-        title: "Fine Print",
-        where: "2026 Congressional App Challenge, Texas District 26, team of two",
-        status: "2026 Congressional App Challenge winner",
-        body: [
-          "Official letters were the hardest part of English for my parents, long after everyday conversation got easy. Fine Print is a phone app for those letters: utility notices, school letters, lease renewals, insurance denials.",
-          "You take a photo and it explains the letter in plain language. Every sentence links back to the passage it came from, so you can check it against the original."
-        ],
-        stepsTitle: "How it works",
-        steps: [
-          "You photograph the letter, and the photo is read on your phone.",
-          "Names, addresses and account numbers are hidden before anything leaves the phone.",
-          "The app rewrites the letter in plain language, in the language and reading level you pick.",
-          "A second model checks the rewrite against the original, and code verifies every date and number.",
-          "Deadlines are calculated in code, never guessed, and can go into your calendar with reminders."
-        ],
-        tags: ["30+ languages", "3 reading levels", "React", "Vite", "Vercel", "Claude API"],
-        note: "The two-step checking came from my research on LLM judges. I wrote most of the code and used Claude to find bugs, suggest fixes and clean up the code. We said so in our submission.",
-        links: [
-          { label: "Code on GitHub", href: "https://github.com/ss8792student/fine-print" }
-        ]
-      },
-      {
-        title: "Books Without Borders",
-        where: "Founder, 501(c)(3) nonprofit",
-        status: "Ongoing",
-        body: [
-          "I started Books Without Borders to get books to schools that don't have enough of them.",
-          "Our first project was Readathon Revolution, a readathon and community book drive. It paid for the first library at a government school in Telangana, India, the school my dad went to. The money also covered the school's newspaper subscriptions, and about 240 students use the library.",
-          "I took the project to DECA as a Community Giving Project and qualified for state.",
-          "Now I'm rebuilding the nonprofit around language and AI, starting with children's books."
-        ],
-        tags: ["Readathon Revolution", "Telangana, India", "DECA state qualifier"],
-        links: [
-          { label: "bwbglobal.org", href: "https://bwbglobal.org" }
-        ]
-      }
-    ]
-  },
+  projects: [
+    {
+      title: "Fine Print",
+      where: "With Samanvi Sarapu, fall 2026",
+      status: "Winner, 2026 Congressional App Challenge, Texas District 26",
+      lead: "Official letters stayed hard for our parents long after everyday English got easy. Fine Print turns those letters into plain language and shows where every sentence came from.",
+      image: { src: "img/fp-3.jpg", alt: "Fine Print listing plain-language sentences from a sample letter, each with a check mark" },
+      stats: [
+        { n: "31", l: "languages in the menu" },
+        { n: "3", l: "reading levels" },
+        { n: "2", l: "checks on every sentence, one by AI and one by code" }
+      ],
+      points: [
+        "I wrote the code: photo and PDF reading, privacy, source links, fact checks and deadline math. Samanvi led the interface design and testing.",
+        "Names, addresses and account numbers are hidden on the phone before anything is sent.",
+        "Deadlines come from code, not AI. It skips weekends and federal holidays and shows its math.",
+        "Built with JavaScript, React and the Claude API."
+      ],
+      note: "The two-step checking came from my research on LLM judges. I wrote most of the code and used Claude to find bugs, suggest fixes and clean up the code. We said so in our submission.",
+      links: [
+        { label: "Try the app", href: "https://fine-print-sage.vercel.app/" },
+        { label: "Watch the demo", href: "https://www.youtube.com/watch?v=u05-YPU1xXw" },
+        { label: "Code on GitHub", href: "https://github.com/ss8792student/fine-print" }
+      ]
+    },
+    {
+      title: "Books Without Borders",
+      where: "Founder, March 2025 to now",
+      status: "501(c)(3) nonprofit",
+      lead: "I started Books Without Borders to get books to schools that don't have enough of them.",
+      stats: [
+        { n: "200", l: "books donated" },
+        { n: "~$1,000", l: "raised by the readathon" },
+        { n: "~240", l: "students with a school library" }
+      ],
+      points: [
+        "Ran Readathon Revolution, a readathon and book drive with partner schools.",
+        "It paid for the first library at a government school in Telangana, India, the school my dad went to, plus its newspaper subscriptions.",
+        "Took the project to DECA and qualified for state."
+      ],
+      links: [{ label: "bwbglobal.org", href: "https://bwbglobal.org" }]
+    },
+    {
+      title: "AI reading coach",
+      where: "2026",
+      status: "In development",
+      lead: "A reading app for classrooms without enough teachers. A student reads a story out loud, and the app listens and coaches.",
+      points: [
+        "Scores fluency, pronunciation and vocabulary, then turns the words a student missed into practice.",
+        "Has separate student and teacher views, with a shared-device mode for classrooms that only have one tablet.",
+        "Built with TypeScript, React Native, Supabase and the Claude API."
+      ],
+      links: [{ label: "Code on GitHub", href: "https://github.com/ss8792student/AIxLiteracy-App" }]
+    }
+  ],
 
   /* ---------- Leadership page ---------- */
   awards: [
-    { org: "Business Professionals of America", lead: "2nd place in the nation", detail: "Computer Network Technology. National Leadership Conference, 2026." },
-    { org: "Texas DECA", lead: "State qualifier", detail: "Community Giving Project, 2026." }
+    { lead: "2nd in the nation", org: "Business Professionals of America", detail: "Computer Network Technology, National Leadership Conference, 2026" },
+    { lead: "Winner", org: "Congressional App Challenge", detail: "Fine Print, Texas District 26, 2026" },
+    { lead: "State qualifier", org: "Texas DECA", detail: "Community Giving Project, 2026" },
+    { lead: "6th place", org: "Frisco Cup", detail: "Frisco ISD programming contest" }
+  ],
+
+  /* The codes can be checked by anyone at verify.certiport.com */
+  certs: [
+    { name: "Artificial Intelligence", date: "May 2026", code: "w6cFe-48Ra" },
+    { name: "Network Security", date: "May 2026", code: "w6c2p-48eN" },
+    { name: "Java", date: "May 2026", code: "nT2X-DwVP" },
+    { name: "Networking", date: "May 2026", code: "y7b3-Dwza" }
   ],
 
   roles: [
-    { org: "Business Professionals of America", lead: "Vice president.", detail: "I've been an officer for two years and I run our competitive events. Last year I was VP of marketing and communications." },
-    { org: "Science National Honor Society", lead: "Co-founder and co-president.", detail: "" },
-    { org: "Mu Alpha Theta", lead: "Competition coordinator", detail: "in the chapter's first year. I'm working on bringing the AMC to our school." },
-    { org: "National Honor Society", lead: "Co-service coordinator", detail: "for a chapter of more than 250 members." },
-    { org: "Bollywood Dance Club", lead: "Treasurer", detail: "in the club's first year." }
-  ],
-
-  season: [
-    { org: "USACO", lead: "", detail: "Training for this season's contests." },
-    { org: "NACLO", lead: "", detail: "Preparing for the computational linguistics olympiad." },
-    { org: "DECA", lead: "", detail: "Writing a Buying and Merchandising Operations Research paper on an independent bookstore. Districts are in December." }
+    { lead: "Vice president", org: "Business Professionals of America", detail: "150 members. I help our advisor register everyone for competitions, answer questions about events, design the slides, and plan fundraisers and activities. Last year I was VP of marketing and communications." },
+    { lead: "Co-service coordinator", org: "National Honor Society", detail: "I plan service projects with a partner for a chapter of more than 250 members." },
+    { lead: "Co-founder and co-president", org: "Science National Honor Society", detail: "Started the chapter at Panther Creek." },
+    { lead: "Competition coordinator", org: "Mu Alpha Theta", detail: "In the chapter's first year. I'm working on bringing the AMC to our school." },
+    { lead: "Member, 2025-26", org: "Superintendent's Student Advisory Council", detail: "One of 32 students in Frisco ISD." },
+    { lead: "Member, 2025-26", org: "Campus Advisory Council", detail: "One of 8 students at Panther Creek." },
+    { lead: "Treasurer", org: "Bollywood Dance Club", detail: "In the club's first year." }
   ],
 
   /* ---------- About page ---------- */
   about: {
-    coursesNow: ["AP Calculus BC", "AP Statistics", "AP Physics C", "Computer Science 3", "AP English Language", "AP Spanish"],
-    coursesDone: ["AP Computer Science A", "AP Computer Science Principles", "AP Calculus AB"],
-    tools: ["Python", "Git and GitHub", "Kaggle"]
+    code: "Java and Python most, then JavaScript, TypeScript, React, HTML/CSS, C and C++",
+    tools: "Git, GitHub, Kaggle, Hugging Face, Streamlit, Vercel",
+    languages: "English, Telugu (spoken), Spanish (AP level)",
+    coursesNow: "AP Calculus BC, AP Statistics, AP Physics C, Computer Science 3, AP English Language, AP Spanish, AP US History, AP European History",
+    coursesDone: "AP Computer Science A, AP Computer Science Principles, AP Calculus AB, AP Precalculus"
   }
 };
