@@ -125,7 +125,7 @@ window.SITE = {
       ],
       points: [
         "Ran Readathon Revolution, a readathon and book drive with partner schools. 120 students read 5,759 pages, and 75 donors gave.",
-        "It paid for the first library at a government school in Telangana, India, the school my dad went to, plus 15 years of newspaper access.",
+        "It paid for the first library at a government school in Telangana, India, the school my dad went to, plus five-year subscriptions to three newspapers.",
         "Took the project to DECA and qualified for state."
       ],
       links: [{ label: "bwbglobal.org", href: "https://bwbglobal.org" }]
