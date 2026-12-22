@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Keeps this site out of Google and other search engines. Delete the next line to let people find it by searching. -->
+<meta name="robots" content="noindex, noimageindex">
 <title>Sahasra Sarapu</title>
 <meta name="description" content="Sahasra Sarapu studies whether AI can be trusted to judge language, and builds tools for the people it leaves out. Open to remote internships and research positions from March 2027.">
 <meta property="og:title" content="Sahasra Sarapu">
@@ -168,7 +170,7 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
 .press.pushed .verdict em { opacity: 1; transform: none; }
 .press .btn { margin-top: 1.4rem; }
 
-/* 200 books */
+/* 553 books */
 .shelf { width: 100%; height: auto; }
 .shelf rect { transform-box: fill-box; transform-origin: bottom; }
 .js .shelf .bk { transform: scaleY(0); transition: transform .55s var(--ease); }
@@ -319,7 +321,7 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
         <li><b>2nd in the nation</b><span>Computer Network Technology, BPA nationals 2026</span></li>
         <li><b>App Challenge winner</b><span>2026 Congressional App Challenge, Texas District 26</span></li>
         <li><b>First author</b><span>on an AI paper submitted to an AAAI-27 workshop</span></li>
-        <li><b>4th of 327</b><span>in my class, with a 4.0 GPA and a 1510 SAT</span></li>
+        <li><b>Top 2%</b><span>of my class, with a 4.0 GPA and a 1510 SAT</span></li>
       </ul>
     </div>
 
@@ -404,12 +406,12 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
       <article class="feature">
         <div class="two">
           <figure>
-            <svg class="shelf" id="shelf" viewBox="0 0 1000 420" role="img" aria-label="Two shelves holding 200 books"></svg>
-            <figcaption class="cap">Each spine is one of the 200 books.</figcaption>
+            <svg class="shelf" id="shelf" viewBox="0 0 1000 632" role="img" aria-label="Three shelves holding 553 books"></svg>
+            <figcaption class="cap">Each spine is one of the 553 books.</figcaption>
           </figure>
           <div>
             <h3>Books Without Borders gave my dad's old school its first library</h3>
-            <p class="lead">I founded the nonprofit in ninth grade. So far I've donated 200 books and raised about $1,000 through a readathon, which paid for a library in Telangana, India. About 240 students use it.</p>
+            <p class="lead">I founded the nonprofit in ninth grade. So far I've donated 553 books and raised $1,211, most of it through a readathon that paid for a library in Telangana, India. It serves 240 students.</p>
             <p class="links"><a href="#projects">More about the project</a><a href="https://bwbglobal.org">bwbglobal.org</a></p>
           </div>
         </div>
@@ -419,7 +421,7 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
         <div class="pair">
           <div>
             <h4>Reflect-IT</h4>
-            <p>An AI tutor that only asks questions. I ran a small study with high school students against a regular AI tutor. On a 6-point math test, they gained 2.86 points with mine and 1.86 with the other.</p>
+            <p>An AI tutor that only asks questions. I tested it with 42 high school students against a regular AI tutor. On a 6-point math test, they gained 2.86 points with mine and 1.86 with the other.</p>
             <p class="links"><a href="#research">See the study</a></p>
           </div>
           <div>
@@ -540,16 +542,17 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
   $('#facts').innerHTML = [['Code', A.code], ['Tools', A.tools], ['Languages', A.languages], ['Classes now', A.coursesNow], ['Finished', A.coursesDone]]
     .filter(function (r) { return r[1]; }).map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
 
-  /* ----- 200 books on two shelves ----- */
+  /* ----- 553 books on three shelves ----- */
   (function () {
     var seed = 7, out = '', tones = ['#15203a', '#2c3c60', '#536079', '#8b98ad', '#b9c4d1', '#1b5e4b'];
     function r() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    for (var s = 0; s < 2; s++) {
-      var base = 200 + s * 212, w = [], sum = 0, x = 0, i;
-      for (i = 0; i < 100; i++) { w[i] = 7 + r() * 6; sum += w[i]; }
-      for (i = 0; i < 100; i++) {
+    var shelves = [184, 184, 185];
+    for (var s = 0; s < shelves.length; s++) {
+      var base = 200 + s * 212, count = shelves[s], w = [], sum = 0, x = 0, i;
+      for (i = 0; i < count; i++) { w[i] = 7 + r() * 6; sum += w[i]; }
+      for (i = 0; i < count; i++) {
         var bw = w[i] / sum * 1000, h = 105 + r() * 80;
-        out += '<rect class="bk" x="' + x.toFixed(1) + '" y="' + (base - h).toFixed(1) + '" width="' + (bw - 1.6).toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + tones[Math.floor(r() * tones.length)] + '" style="transition-delay:' + (i * 7 + s * 250) + 'ms"/>';
+        out += '<rect class="bk" x="' + x.toFixed(1) + '" y="' + (base - h).toFixed(1) + '" width="' + (bw - 1.1).toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + tones[Math.floor(r() * tones.length)] + '" style="transition-delay:' + (i * 4 + s * 200) + 'ms"/>';
         x += bw;
       }
       out += '<rect x="0" y="' + base + '" width="1000" height="5" fill="#15203a"/>';

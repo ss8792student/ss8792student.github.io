@@ -68,7 +68,7 @@ window.SITE = {
       title: "Reflect-IT: a study partner that only asks questions",
       where: "Independent study, November 2025 to February 2026",
       status: "Study and paper finished",
-      lead: "Most AI tutors hand over the answer. I built one that acts like a confused classmate, so you have to do the explaining, and tested it against a regular AI tutor with high school students.",
+      lead: "Most AI tutors hand over the answer. I built one that acts like a confused classmate, so you have to do the explaining, and tested it against a regular AI tutor with 42 high school students.",
       chart: {
         title: "Average points gained on a 6-point math test",
         max: 6,
@@ -76,7 +76,7 @@ window.SITE = {
           { l: "Reflect-IT", n: 2.86 },
           { l: "Regular AI tutor", n: 1.86 }
         ],
-        note: "Seven students per group in each subject, so this is a first look and not proof. Gains in science and history were about the same with both tutors."
+        note: "21 students used each tutor, 7 in each subject, so this is a first look and not proof. Gains in science and history were about the same with both tutors."
       },
       points: [
         "Built the tutor in Python with Streamlit and the Gemini API.",
@@ -119,13 +119,13 @@ window.SITE = {
       status: "501(c)(3) nonprofit",
       lead: "I started Books Without Borders to get books to schools that don't have enough of them.",
       stats: [
-        { n: "200", l: "books donated" },
-        { n: "~$1,000", l: "raised by the readathon" },
-        { n: "~240", l: "students with a school library" }
+        { n: "553", l: "books donated" },
+        { n: "$1,211", l: "raised" },
+        { n: "240", l: "students served" }
       ],
       points: [
-        "Ran Readathon Revolution, a readathon and book drive with partner schools.",
-        "It paid for the first library at a government school in Telangana, India, the school my dad went to, plus its newspaper subscriptions.",
+        "Ran Readathon Revolution, a readathon and book drive with partner schools. 120 students read 5,759 pages, and 75 donors gave.",
+        "It paid for the first library at a government school in Telangana, India, the school my dad went to, plus 15 years of newspaper access.",
         "Took the project to DECA and qualified for state."
       ],
       links: [{ label: "bwbglobal.org", href: "https://bwbglobal.org" }]
