@@ -80,7 +80,7 @@ window.SITE = {
       },
       points: [
         "Built the tutor in Python with Streamlit and the Gemini API.",
-        "Ran it in science, math and history, with a test before and after and a survey at the end.",
+        "Ran it in science, math, and history, with a test before and after and a survey at the end.",
         "Analyzed the results and wrote the paper."
       ],
       links: [{ label: "Code on GitHub", href: "https://github.com/ss8792student/Reflect-IT" }]
@@ -101,12 +101,12 @@ window.SITE = {
         { n: "2", l: "checks on every sentence, one by AI and one by code" }
       ],
       points: [
-        "I wrote the code: photo and PDF reading, privacy, source links, fact checks and deadline math. Samanvi led the interface design and testing.",
-        "Names, addresses and account numbers are hidden on the phone before anything is sent.",
+        "I wrote the code: photo and PDF reading, privacy, source links, fact checks, and deadline math. Samanvi led the interface design and testing.",
+        "Names, addresses, and account numbers are hidden on the phone before anything is sent.",
         "Deadlines come from code, not AI. It skips weekends and federal holidays and shows its math.",
-        "Built with JavaScript, React and the Claude API."
+        "Built with JavaScript, React, and the Claude API."
       ],
-      note: "The two-step checking came from my research on LLM judges. I wrote most of the code and used Claude to find bugs, suggest fixes and clean up the code. We said so in our submission.",
+      note: "The two-step checking came from my research on LLM judges. I wrote most of the code and used Claude to find bugs, suggest fixes, and clean up the code. We said so in our submission.",
       links: [
         { label: "Try the app", href: "https://fine-print-sage.vercel.app/" },
         { label: "Watch the demo", href: "https://www.youtube.com/watch?v=u05-YPU1xXw" },
@@ -136,9 +136,9 @@ window.SITE = {
       status: "In development",
       lead: "A reading app for classrooms without enough teachers. A student reads a story out loud, and the app listens and coaches.",
       points: [
-        "Scores fluency, pronunciation and vocabulary, then turns the words a student missed into practice.",
+        "Scores fluency, pronunciation, and vocabulary, then turns the words a student missed into practice.",
         "Has separate student and teacher views, with a shared-device mode for classrooms that only have one tablet.",
-        "Built with TypeScript, React Native, Supabase and the Claude API."
+        "Built with TypeScript, React Native, Supabase, and the Claude API."
       ],
       links: [{ label: "Code on GitHub", href: "https://github.com/ss8792student/AIxLiteracy-App" }]
     }
@@ -172,7 +172,7 @@ window.SITE = {
 
   /* ---------- About page ---------- */
   about: {
-    code: "Java and Python most, then JavaScript, TypeScript, React, HTML/CSS, C and C++",
+    code: "Java and Python most, then JavaScript, TypeScript, React, HTML/CSS, C, and C++",
     tools: "Git, GitHub, Kaggle, Hugging Face, Streamlit, Vercel",
     languages: "English, Telugu (spoken), Spanish (AP level)",
     coursesNow: "AP Calculus BC, AP Statistics, AP Physics C, Computer Science 3, AP English Language, AP Spanish, AP US History, AP European History",
