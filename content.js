@@ -78,7 +78,7 @@ window.SITE = {
       {
         title: "Fine Print",
         where: "2026 Congressional App Challenge, Texas District 26, team of two",
-        status: "Submitted October 2026",
+        status: "2026 Congressional App Challenge winner",
         body: [
           "Official letters were the hardest part of English for my parents, long after everyday conversation got easy. Fine Print is a phone app for those letters: utility notices, school letters, lease renewals, insurance denials.",
           "You take a photo and it explains the letter in plain language. Every sentence links back to the passage it came from, so you can check it against the original."
@@ -92,7 +92,7 @@ window.SITE = {
           "Deadlines are calculated in code, never guessed, and can go into your calendar with reminders."
         ],
         tags: ["30+ languages", "3 reading levels", "React", "Vite", "Vercel", "Claude API"],
-        note: "The two-step checking came from my research on LLM judges. We built the app with an AI coding assistant and said so in our submission.",
+        note: "The two-step checking came from my research on LLM judges. I wrote most of the code and used Claude to find bugs, suggest fixes and clean up the code. We said so in our submission.",
         links: [
           { label: "Code on GitHub", href: "https://github.com/ss8792student/fine-print" }
         ]
