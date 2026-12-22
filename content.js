@@ -66,7 +66,7 @@ window.SITE = {
     },
     {
       title: "Reflect-IT: a study partner that only asks questions",
-      where: "Independent study, November 2025 to February 2026",
+      where: "August 2025 to February 2026",
       status: "Pilot done",
       lead: "Most AI tutors hand over the answer. I built one that acts like a confused classmate, so you have to do the explaining.",
       points: [
