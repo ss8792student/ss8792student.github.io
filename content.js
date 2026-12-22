@@ -131,6 +131,23 @@ window.SITE = {
       links: [{ label: "bwbglobal.org", href: "https://bwbglobal.org" }]
     },
     {
+      title: "What makes a bookstore's customers come back",
+      where: "DECA, fall 2026",
+      status: "Qualified for Texas DECA state",
+      lead: "An independent bookstore in McKinney sells $99 yearly memberships. I spent two months finding out what brings its customers back.",
+      stats: [
+        { n: "148", l: "survey responses" },
+        { n: "204", l: "online reviews" },
+        { n: "10", l: "research methods" }
+      ],
+      points: [
+        "Interviewed the owners, booksellers, and former members, ran a focus group, and made two secret-shopper visits.",
+        "Found that people matter more than discounts. 53% of written reviews mention the staff, and only 3.9% mention price.",
+        "Wrote a one-year plan for the store with a $3,870 budget."
+      ],
+      links: []
+    },
+    {
       title: "AI reading coach",
       where: "2026",
       status: "In development",
@@ -161,13 +178,14 @@ window.SITE = {
   ],
 
   roles: [
-    { lead: "Vice president", org: "Business Professionals of America", detail: "150 members. I help our advisor register everyone for competitions, answer questions about events, design the slides, and plan fundraisers and activities. Last year I was VP of marketing and communications." },
-    { lead: "Co-service coordinator", org: "National Honor Society", detail: "I plan service projects with a partner for a chapter of more than 250 members." },
-    { lead: "Co-founder and co-president", org: "Science National Honor Society", detail: "Started the chapter at Panther Creek." },
-    { lead: "Competition coordinator", org: "Mu Alpha Theta", detail: "In the chapter's first year. I'm working on bringing the AMC to our school." },
-    { lead: "Member, 2025-26", org: "Superintendent's Student Advisory Council", detail: "One of 32 students in Frisco ISD." },
-    { lead: "Member, 2025-26", org: "Campus Advisory Council", detail: "One of 8 students at Panther Creek." },
-    { lead: "Treasurer", org: "Bollywood Dance Club", detail: "In the club's first year." }
+    { lead: "Vice president", org: "Business Professionals of America", detail: "Our chapter grew from about 82 members to about 150, and 148 are competing this year. I help our advisor register everyone, answer questions about events, design the slides, and plan fundraisers and activities. Last year, as VP of marketing and communications, I ran our Instagram and chapter announcements." },
+    { lead: "Co-service coordinator", org: "National Honor Society", detail: "My partner and I coordinate service for all 223 members. I help run events and keep track of volunteer hours. This fall's included a food bank shift, outdoor cleanups, decorating ornaments at a nursing home, and making holiday cards for nursing homes and hospitals." },
+    { lead: "Co-founder and co-president", org: "Science National Honor Society", detail: "I helped start the chapter, which now has 63 members. We bring in professors from local universities for guest lectures, run experiments like last year's with luminol, and volunteer at places like the Perot Museum." },
+    { lead: "Competition coordinator", org: "Mu Alpha Theta", detail: "I organize competitions for a chapter in its first year. Eight teams competed in the online Berkeley Math Tournament, and I'm working on bringing the AMC to our school." },
+    { lead: "Member, 2026-27", org: "District Improvement Council", detail: "I'm on the assessment committee. We look at how district testing and learning policies affect high school students, and what could change." },
+    { lead: "Member since 2025", org: "Campus Advisory Council", detail: "One of 8 students at Panther Creek. We discuss our lunch policy, project-based learning, and campus safety." },
+    { lead: "Member, 2025-26", org: "Superintendent's Student Advisory Council", detail: "One of 32 students in Frisco ISD. We talked about how the Texas phone ban affects students, AI in the classroom, and what makes a good teacher." },
+    { lead: "Treasurer", org: "Bollywood Dance Club", detail: "I help coordinate meetings and plan events for 36 members in the club's first year. We're rehearsing for performances and planning a cultural night with dances and booths about Indian heritage and other cultures." }
   ],
 
   /* ---------- About page ---------- */
