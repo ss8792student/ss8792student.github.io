@@ -184,7 +184,7 @@ window.SITE = {
     { lead: "Competition coordinator", org: "Mu Alpha Theta", detail: "I organize competitions for a chapter in its first year. Eight teams competed in the online Berkeley Math Tournament, and I'm working on bringing the AMC to our school." },
     { lead: "Member, 2026-27", org: "District Improvement Council", detail: "I'm on the assessment committee. We look at how district testing and learning policies affect high school students, and what could change." },
     { lead: "Member since 2025", org: "Campus Advisory Council", detail: "One of 8 students at Panther Creek. We discuss our lunch policy, project-based learning, and campus safety." },
-    { lead: "Member, 2025-26", org: "Superintendent's Student Advisory Council", detail: "One of 32 students in Frisco ISD. We talked about how the Texas phone ban affects students, AI in the classroom, and what makes a good teacher." },
+    { lead: "Member, 2025-26", org: "Superintendent's Student Advisory Council", detail: "One of 32 students in Frisco ISD. We talked about how the Texas phone ban affects students, AI in the classroom, and student-teacher relationships." },
     { lead: "Treasurer", org: "Bollywood Dance Club", detail: "I help coordinate meetings and plan events for 36 members in the club's first year. We're rehearsing for performances and planning a cultural night with dances and booths about Indian heritage and other cultures." }
   ],
 
