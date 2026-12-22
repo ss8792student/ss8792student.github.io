@@ -106,7 +106,7 @@ window.SITE = {
         "Deadlines come from code, not AI. It skips weekends and federal holidays and shows its math.",
         "Built with JavaScript, React, and the Claude API."
       ],
-      note: "The two-step checking came from my research on LLM judges. I wrote most of the code and used Claude to find bugs, suggest fixes, and clean up the code. We said so in our submission.",
+      note: "The two-step checking came from my research on LLM judges. I wrote most of the code and used Claude to find bugs, suggest fixes, and clean up the code.",
       links: [
         { label: "Try the app", href: "https://fine-print-sage.vercel.app/" },
         { label: "Watch the demo", href: "https://www.youtube.com/watch?v=u05-YPU1xXw" },
@@ -152,7 +152,7 @@ window.SITE = {
     { lead: "6th place", org: "Frisco Cup", detail: "Frisco ISD programming contest" }
   ],
 
-  /* The codes can be checked by anyone at verify.certiport.com */
+  /* Codes for looking these up at verify.certiport.com */
   certs: [
     { name: "Artificial Intelligence", date: "May 2026", code: "w6cFe-48Ra" },
     { name: "Network Security", date: "May 2026", code: "w6c2p-48eN" },
