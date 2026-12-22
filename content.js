@@ -67,21 +67,11 @@ window.SITE = {
     {
       title: "Reflect-IT: a study partner that only asks questions",
       where: "Independent study, November 2025 to February 2026",
-      status: "Study and paper finished",
-      lead: "Most AI tutors hand over the answer. I built one that acts like a confused classmate, so you have to do the explaining, and tested it against a regular AI tutor with 42 high school students.",
-      chart: {
-        title: "Average points gained on a 6-point math test",
-        max: 6,
-        rows: [
-          { l: "Reflect-IT", n: 2.86 },
-          { l: "Regular AI tutor", n: 1.86 }
-        ],
-        note: "21 students used each tutor, 7 in each subject, so this is a first look and not proof. Gains in science and history were about the same with both tutors."
-      },
+      status: "Pilot done",
+      lead: "Most AI tutors hand over the answer. I built one that acts like a confused classmate, so you have to do the explaining.",
       points: [
         "Built the tutor in Python with Streamlit and the Gemini API.",
-        "Ran it in science, math, and history, with a test before and after and a survey at the end.",
-        "Analyzed the results and wrote the paper."
+        "Ran a first pilot with high school students in science, math, and history."
       ],
       links: [{ label: "Code on GitHub", href: "https://github.com/ss8792student/Reflect-IT" }]
     }
