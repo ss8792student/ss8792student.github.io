@@ -175,7 +175,7 @@ window.SITE = {
     code: "Java and Python most, then JavaScript, TypeScript, React, HTML/CSS, C, and C++",
     tools: "Git, GitHub, Kaggle, Hugging Face, Streamlit, Vercel",
     languages: "English, Telugu (spoken), Spanish (AP level)",
-    coursesNow: "AP Calculus BC, AP Statistics, AP Physics C, Computer Science 3, AP English Language, AP Spanish, AP US History, AP European History",
+    coursesNow: "AP Calculus BC, AP Statistics, AP Physics C, Computer Science 3 (advanced data structures and algorithms), AP English Language, AP Spanish, AP US History, AP European History",
     coursesDone: "AP Computer Science A, AP Computer Science Principles, AP Calculus AB, AP Precalculus"
   }
 };
