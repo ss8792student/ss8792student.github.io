@@ -540,7 +540,7 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
     h.innerHTML = (S.certs || []).map(function (c) { return '<li><b>' + c.name + '</b><span>' + c.date + '</span>' + (h.dataset.certs === 'codes' ? '<span>' + c.code + '</span>' : '') + '</li>'; }).join('');
   });
   var A = S.about || {};
-  $('#facts').innerHTML = [['Code', A.code], ['Tools', A.tools], ['Languages', A.languages], ['Classes now', A.coursesNow], ['Finished', A.coursesDone]]
+  $('#facts').innerHTML = [['Code', A.code], ['Tools', A.tools], ['Languages', A.languages], ['Summer 2026', A.summer], ['Classes now', A.coursesNow], ['Finished', A.coursesDone]]
     .filter(function (r) { return r[1]; }).map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
 
   /* ----- 553 books on three shelves ----- */
