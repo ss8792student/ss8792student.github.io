@@ -148,7 +148,7 @@ window.SITE = {
   awards: [
     { lead: "2nd in the nation", org: "Business Professionals of America", detail: "Computer Network Technology, National Leadership Conference, 2026" },
     { lead: "Winner", org: "Congressional App Challenge", detail: "Fine Print, Texas District 26, 2026" },
-    { lead: "State qualifier", org: "Texas DECA", detail: "Community Giving Project, 2026" },
+    { lead: "State qualifier, two years", org: "Texas DECA", detail: "Buying and Merchandising Operations Research, 2027, and Community Giving Project, 2026" },
     { lead: "6th place", org: "Frisco Cup", detail: "Frisco ISD programming contest" }
   ],
 
