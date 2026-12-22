@@ -36,7 +36,7 @@ window.SITE = {
   research: [
     {
       title: "Does a judge's belief outlast its verdict under pressure?",
-      where: "Algoverse AI Research Program, first author, fall 2026 to now",
+      where: "Algoverse AI Research Program, first author, August 2026 to now",
       status: "ajrsStatus",
       lead: "Push back on an AI judge and it will often change its grade. We test whether it changed its mind, or only its answer.",
       points: [
@@ -91,7 +91,7 @@ window.SITE = {
   projects: [
     {
       title: "Fine Print",
-      where: "With Samanvi Sarapu, fall 2026",
+      where: "With Samanvi Sarapu, September to October 2026",
       status: "Winner, 2026 Congressional App Challenge, Texas District 26",
       lead: "Official letters stayed hard for our parents long after everyday English got easy. Fine Print turns those letters into plain language and shows where every sentence came from.",
       image: { src: "img/fp-3.jpg", alt: "Fine Print listing plain-language sentences from a sample letter, each with a check mark" },
@@ -132,7 +132,7 @@ window.SITE = {
     },
     {
       title: "What makes a bookstore's customers come back",
-      where: "DECA, fall 2026",
+      where: "DECA, October 2026 to now",
       status: "Qualified for Texas DECA state",
       lead: "An independent bookstore in McKinney sells $99 yearly memberships. I spent two months finding out what brings its customers back.",
       stats: [
@@ -193,7 +193,7 @@ window.SITE = {
     code: "Java and Python most, then JavaScript, TypeScript, React, HTML/CSS, C, and C++",
     tools: "Git, GitHub, Kaggle, Hugging Face, Streamlit, Vercel",
     languages: "English, Telugu (spoken), Spanish (AP level)",
-    coursesNow: "AP Calculus BC, AP Statistics, AP Physics C, Computer Science 3 (advanced data structures and algorithms), AP English Language, AP Spanish, AP US History, AP European History",
+    coursesNow: "AP Calculus BC, AP Statistics, AP Physics C, Advanced CS 3 (data structures and algorithms), AP English Language, AP Spanish, AP US History, AP European History",
     coursesDone: "AP Computer Science A, AP Computer Science Principles, AP Calculus AB, AP Precalculus"
   }
 };
