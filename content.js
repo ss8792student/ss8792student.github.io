@@ -63,17 +63,6 @@ window.SITE = {
         "The pilot is small on purpose. If it holds up, the full study tests more judges."
       ],
       links: []
-    },
-    {
-      title: "Reflect-IT: a study partner that only asks questions",
-      where: "August 2025 to February 2026",
-      status: "Pilot done",
-      lead: "Most AI tutors hand over the answer. I built one that acts like a confused classmate, so you have to do the explaining.",
-      points: [
-        "Built the tutor in Python with Streamlit and the Gemini API.",
-        "Ran a first pilot with high school students in science, math, and history."
-      ],
-      links: [{ label: "Code on GitHub", href: "https://github.com/ss8792student/Reflect-IT" }]
     }
   ],
 
@@ -148,6 +137,17 @@ window.SITE = {
         "Built with TypeScript, React Native, Supabase, and the Claude API."
       ],
       links: [{ label: "Code on GitHub", href: "https://github.com/ss8792student/AIxLiteracy-App" }]
+    },
+    {
+      title: "Reflect-IT: a study partner that only asks questions",
+      where: "August 2025 to February 2026",
+      status: "Pilot done",
+      lead: "Most AI tutors hand over the answer. I built one that acts like a confused classmate, so you have to do the explaining.",
+      points: [
+        "Built the tutor in Python with Streamlit and the Gemini API.",
+        "Ran a first pilot with high school students in science, math, and history."
+      ],
+      links: [{ label: "Code on GitHub", href: "https://github.com/ss8792student/Reflect-IT" }]
     }
   ],
 
