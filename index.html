@@ -203,6 +203,7 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
 .entry .status { margin-top: .35rem; font-weight: 600; }
 .entry .links { margin-top: 1.1rem; }
 .entry .side img { margin-top: 1.8rem; width: 13.5rem; border: 7px solid var(--ink); border-radius: 26px; }
+.entry .side img.photo { width: 100%; max-width: 34rem; height: auto; border: 0; border-radius: 10px; }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem clamp(1rem, 3vw, 2.5rem); margin-top: 1.7rem; }
 .stats b { display: block; font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.1rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
 .stats span { display: block; margin-top: .25rem; color: var(--slate); font-size: .96rem; line-height: 1.4; }
@@ -517,7 +518,7 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
     if (it.where) side.appendChild(el('p', 'meta', it.where));
     if (it.status) side.appendChild(el('p', 'status', S[it.status] || it.status));
     if (it.links && it.links.length) side.appendChild(el('p', 'links', it.links.map(function (l) { return '<a href="' + l.href + '">' + l.label + '</a>'; }).join('')));
-    if (it.image) { var im = el('img'); im.src = it.image.src; im.alt = it.image.alt; im.loading = 'lazy'; im.width = 484; im.height = 968; side.appendChild(im); }
+    if (it.image) { var im = el('img'); im.src = it.image.src; im.alt = it.image.alt; im.loading = 'lazy'; im.width = it.image.w || 484; im.height = it.image.h || 968; if (it.image.w) im.className = 'photo'; side.appendChild(im); if (it.image.caption) { var cap = el('p', 'cap', it.image.caption); side.appendChild(cap); } }
     if (it.lead) main.appendChild(el('p', 'lead', it.lead));
     if (it.stats) main.appendChild(el('ul', 'stats', it.stats.map(function (s) { return '<li><b>' + s.n + '</b><span>' + s.l + '</span></li>'; }).join('')));
     if (it.chart) {

@@ -97,6 +97,7 @@ window.SITE = {
       where: "Founder, March 2025 to now",
       status: "501(c)(3) nonprofit",
       lead: "I started Books Without Borders to get books to schools that don't have enough of them.",
+      image: { src: "img/bwb-students.jpg", alt: "Sahasra sitting with students at a school in Telangana as they hold up books", w: 930, h: 562, caption: "With students at the school in Telangana." },
       stats: [
         { n: "553", l: "books donated" },
         { n: "$1,211", l: "raised" },
