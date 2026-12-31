@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Keeps this portfolio out of search engines. Delete the next line to let people find it by searching. -->
+<meta name="robots" content="noindex, noimageindex">
+<title>Fine Print, Sahasra Sarapu</title>
+<meta name="description" content="An app that puts official letters into plain language and shows where every sentence came from.">
+<meta property="og:title" content="Fine Print, Sahasra Sarapu">
+<meta property="og:description" content="An app that puts official letters into plain language and shows where every sentence came from.">
+<meta property="og:image" content="https://ss8792student.github.io/programmer/img/share.png">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="page">
+    <a class="name" href="index.html">Sahasra Sarapu</a>
+    <nav aria-label="Main">
+      <a href="index.html#work" aria-current="page">Work</a>
+      <a href="credentials.html">Credentials</a>
+      <a href="statement.html">Statement</a>
+      <a href="files/Sahasra_Sarapu_Resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="page">
+<div class="head">
+  <h1>Fine Print</h1>
+  <p class="lead">An app that puts official letters into plain language and shows where every sentence came from.</p>
+</div>
+<dl class="facts">
+  <dt>My role</dt><dd>Developer on a team of two, with Samanvi Sarapu</dd>
+  <dt>When</dt><dd>October 2026</dd>
+  <dt>Built with</dt><dd>JavaScript, React, the Claude API, and AI coding tools</dd>
+  <dt>Skills shown</dt><dd>Problem solving, design of AI and code checks, testing on real phones, privacy</dd>
+  <dt>Result</dt><dd>Winner of the 2026 Congressional App Challenge, Texas District 26</dd>
+  <dt>See it</dt><dd><a href="https://fine-print-sage.vercel.app/">Try the app</a>, <a href="https://www.youtube.com/watch?v=u05-YPU1xXw">watch the demo</a>, or <a href="https://github.com/ss8792student/fine-print">open the code on GitHub</a></dd>
+</dl>
+
+<section class="block prose">
+  <h2>The problem</h2>
+  <p>My parents speak English, but official letters were still hard for them. Anything from a school, a landlord, or an insurance company is written in stiff, formal language, and missing one line can mean a late fee or a service getting cut off.</p>
+  <p>Other apps will summarize a letter for you. The ones we looked at didn't let you check whether the summary was right, and AI can sound sure of itself and still be wrong.</p>
+</section>
+
+<section class="block">
+  <h2>How it works</h2>
+  <p>These screens use a made-up letter from a utility company.</p>
+  <ol class="steps">
+    <li><img src="img/fp-1.jpg" width="484" height="968" alt="The review screen, with the letter's text and a list of seven private details that stay on the phone"><h3>It hides private details</h3><p>Names, addresses, and account numbers are swapped for placeholders on the phone, before anything is sent.</p></li>
+    <li><img src="img/fp-2.jpg" width="484" height="968" alt="The results screen, saying the reader owes $186.42 and what to do next"><h3>It explains the letter</h3><p>You get what it says, what to do, and by when, in any of 31 languages and three reading levels.</p></li>
+    <li><img src="img/fp-3.jpg" width="484" height="968" alt="A list of plain-language sentences, each with a check mark"><h3>It checks itself</h3><p>A second AI compares each sentence to the letter. Then code makes sure every number and date is really in there.</p></li>
+  </ol>
+</section>
+
+<section class="block prose">
+  <h2>What I did</h2>
+  <ul class="plain">
+    <li>Came up with the accuracy check. I study AI models that grade other AI models, and that research is where the idea of a second AI came from.</li>
+    <li>Tested the app on phones with sample letters in English, Spanish, and Arabic.</li>
+    <li>Tracked down the problems that testing turned up and got them fixed, with my teammate and AI coding tools.</li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2>What testing caught</h2>
+  <table>
+    <thead><tr><th scope="col">What went wrong</th><th scope="col">How we fixed it</th></tr></thead>
+    <tbody>
+      <tr><td>Names and home addresses weren't being hidden.</td><td>Added detection for both, plus a way to hide any text you select.</td></tr>
+      <tr><td>The AI made mistakes when it worked out deadlines.</td><td>The AI only reports what the letter says. Code does the date math and skips weekends and federal holidays.</td></tr>
+      <tr><td>Spanish accents came out garbled.</td><td>Fixed the text encoding.</td></tr>
+      <tr><td>Arabic sentences ran left to right.</td><td>Built a full right-to-left layout.</td></tr>
+    </tbody>
+  </table>
+  <p class="next">The project also has 15 automated tests for the privacy, date, and number checks. All 15 pass.</p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="page">
+    <div>
+      <h2>Contact</h2>
+      <p><a href="mailto:ssarapu09@gmail.com">ssarapu09@gmail.com</a></p>
+      <p class="small">I built this site with HTML, CSS, JavaScript, and AI coding tools.</p>
+    </div>
+    <ul>
+      <li><a href="fine-print.html">Fine Print</a></li>
+      <li><a href="maze-solver.html">Maze solver</a></li>
+      <li><a href="ai-judge.html">AI judge study</a></li>
+      <li><a href="guitar-hero.html">Guitar Hero</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

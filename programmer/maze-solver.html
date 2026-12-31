@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Keeps this portfolio out of search engines. Delete the next line to let people find it by searching. -->
+<meta name="robots" content="noindex, noimageindex">
+<title>Maze solver, Sahasra Sarapu</title>
+<meta name="description" content="A Java program that searches a 2,209-cell maze, backs out of dead ends, and finds the exit.">
+<meta property="og:title" content="Maze solver, Sahasra Sarapu">
+<meta property="og:description" content="A Java program that searches a 2,209-cell maze, backs out of dead ends, and finds the exit.">
+<meta property="og:image" content="https://ss8792student.github.io/programmer/img/share.png">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="page">
+    <a class="name" href="index.html">Sahasra Sarapu</a>
+    <nav aria-label="Main">
+      <a href="index.html#work" aria-current="page">Work</a>
+      <a href="credentials.html">Credentials</a>
+      <a href="statement.html">Statement</a>
+      <a href="files/Sahasra_Sarapu_Resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="page">
+<div class="head">
+  <h1>Maze solver</h1>
+  <p class="lead">A Java program that searches a 2,209-cell maze, backs out of dead ends, and finds the exit.</p>
+</div>
+<div class="demo">
+  <figure class="maze">
+    <canvas role="img" aria-label="A 47 by 47 maze being solved from the top left corner to the bottom right corner"></canvas>
+    <div class="controls">
+      <button class="button main" type="button" data-solve>Solve</button>
+      <button class="button" type="button" data-new>New maze</button>
+      <span class="count"></span>
+    </div>
+    <figcaption>My Java code, translated to JavaScript so you can run it here. <span class="key blue"></span> is the current path. <span class="key yellow"></span> is a dead end.</figcaption>
+  </figure>
+  <dl class="facts">
+  <dt>My part</dt><dd>The search and the stack it runs on. The assignment came with code that makes the maze and draws the window.</dd>
+  <dt>When</dt><dd>September 2026, for Advanced CS 3</dd>
+  <dt>Built with</dt><dd>Java</dd>
+  <dt>Skills shown</dt><dd>Data structures, algorithms, testing</dd>
+  <dt>Result</dt><dd>Solved 200 of 200 random mazes, in about 1,400 steps on average</dd>
+</dl>
+</div>
+
+<section class="block">
+  <h2>How it finds the exit</h2>
+  <div class="explain">
+    <pre tabindex="0"><code><span class="l">public void stepMaze() {</span><span class="l">    if(solveDone)</span><span class="l">        return;</span><span class="l">    if(stack.isEmpty()) {</span><span class="l">        solveDone = true;</span><span class="l">        return;</span><span class="l">    }</span><span class="l">    Location next = stack.peek();</span><span class="l">    if(next.getRow() == SIZE-1 &amp;&amp; next.getCol() == SIZE-1) {</span><span class="l">        solveDone = true;</span><span class="l">        view.updateView(grid);</span><span class="l">        return;</span><span class="l">    }</span><span class="l">    Location neighbor = freeNeighbors(next);</span><mark>    if(neighbor == null) {</mark><mark>        stack.pop();</mark><mark>        next.setStatus(Location.DEAD_END);</mark><span class="l">    }</span><span class="l">    else {</span><mark>        neighbor.setStatus(Location.ON_CURRENT);</mark><mark>        stack.push(neighbor);</mark><span class="l">    }</span><span class="l">    view.updateView(grid);</span><span class="l">}</span></code></pre>
+    <div>
+      <p>The program keeps its path on a stack, so the cell it's standing on is always on top.</p>
+      <p>At each step it looks for an open neighbor it hasn't visited. If there is one, it moves there and pushes it on the stack. If there isn't, it marks the cell as a dead end and pops back to the last cell.</p>
+      <p>This is a depth-first search. It never moves onto a cell it has already visited, so it can't get stuck in a loop.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Writing the stack myself</h2>
+  <div class="explain">
+    <pre tabindex="0"><code><span class="l">private void doubleCapacity() {</span><mark>    int newSize = stack.length * 2;</mark><mark>    Location[] newStack = new Location[newSize];</mark><span class="l">    for(int i = 0; i &lt; stack.length; i++) {</span><span class="l">        newStack[i] = stack[i];</span><span class="l">    }</span><span class="l">    stack = newStack;</span><span class="l">}</span></code></pre>
+    <div>
+      <p>I wrote the stack from scratch instead of using Java's. It starts with room for 10 cells and doubles when it's full.</p>
+      <p>Doubling means the program rarely has to stop and copy, even when the path gets hundreds of cells long.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block prose">
+  <h2>How I know it works</h2>
+  <p>One solved maze doesn't prove much, since every maze is random. I ran it on 200 of them, and it reached the exit every time. The shortest took 305 steps and the longest took 3,495.</p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="page">
+    <div>
+      <h2>Contact</h2>
+      <p><a href="mailto:ssarapu09@gmail.com">ssarapu09@gmail.com</a></p>
+      <p class="small">I built this site with HTML, CSS, JavaScript, and AI coding tools.</p>
+    </div>
+    <ul>
+      <li><a href="fine-print.html">Fine Print</a></li>
+      <li><a href="maze-solver.html">Maze solver</a></li>
+      <li><a href="ai-judge.html">AI judge study</a></li>
+      <li><a href="guitar-hero.html">Guitar Hero</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="maze.js" defer></script>
+</body>
+</html>

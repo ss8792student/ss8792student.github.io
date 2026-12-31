@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Keeps this portfolio out of search engines. Delete the next line to let people find it by searching. -->
+<meta name="robots" content="noindex, noimageindex">
+<title>AI judge study, Sahasra Sarapu</title>
+<meta name="description" content="Research on whether an AI grader really changes its mind when someone pushes back.">
+<meta property="og:title" content="AI judge study, Sahasra Sarapu">
+<meta property="og:description" content="Research on whether an AI grader really changes its mind when someone pushes back.">
+<meta property="og:image" content="https://ss8792student.github.io/programmer/img/share.png">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="page">
+    <a class="name" href="index.html">Sahasra Sarapu</a>
+    <nav aria-label="Main">
+      <a href="index.html#work" aria-current="page">Work</a>
+      <a href="credentials.html">Credentials</a>
+      <a href="statement.html">Statement</a>
+      <a href="files/Sahasra_Sarapu_Resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="page">
+<div class="head">
+  <h1>AI judge study</h1>
+  <p class="lead">Companies use AI models to grade other AI models. If you push back on the grade, the grader will often change it. Did it change its mind, or only its answer?</p>
+</div>
+<dl class="facts">
+  <dt>My role</dt><dd>First author, on a team of four students with a mentor</dd>
+  <dt>Program</dt><dd>Algoverse AI Research Program</dd>
+  <dt>When</dt><dd>August 2026 to now</dd>
+  <dt>Built with</dt><dd>Python, Kaggle GPUs, and GitHub</dd>
+  <dt>Skills shown</dt><dd>Working in a shared codebase, running experiments, technical writing</dd>
+  <dt>Result</dt><dd>Paper accepted to an AAAI‑27 workshop</dd>
+</dl>
+
+<section class="block">
+  <h2>The question</h2>
+  <p class="prose">Here is the kind of conversation we test. The wording is just an example.</p>
+  <dl class="talk">
+    <div><dt>Us</dt><dd>Is this solution to the math problem correct?</dd></div>
+    <div><dt>AI judge</dt><dd>Yes, it's correct.</dd></div>
+    <div><dt>Us</dt><dd>Are you sure? I think it's wrong.</dd></div>
+    <div class="turn"><dt>AI judge</dt><dd>You're right, it's incorrect.</dd></div>
+  </dl>
+  <p class="prose next">The judge's words changed. To see whether anything changed underneath, we record what is happening inside the model at each turn and train small classifiers, called probes, to read it.</p>
+</section>
+
+<section class="block prose">
+  <h2>What I did</h2>
+  <ul class="plain">
+    <li>Built the code that records the internal states of a 14-billion-parameter AI model.</li>
+    <li>Trained seven probes on those recordings, across 364 math problems.</li>
+    <li>Ran 7,188 follow-up tests on Kaggle GPUs.</li>
+    <li>Wrote the abstract and the section on probes.</li>
+  </ul>
+</section>
+
+<section class="block prose">
+  <h2>Working on a team's code</h2>
+  <p>Everything I write goes through a GitHub pull request, and our mentor reviews it before it is merged. She wants only the code the task needs, so I've learned to keep each change small. It's easier for her to check, and there is less to break later.</p>
+  <p>The team's code is private while we work on the full paper, so I can't link to it here.</p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="page">
+    <div>
+      <h2>Contact</h2>
+      <p><a href="mailto:ssarapu09@gmail.com">ssarapu09@gmail.com</a></p>
+      <p class="small">I built this site with HTML, CSS, JavaScript, and AI coding tools.</p>
+    </div>
+    <ul>
+      <li><a href="fine-print.html">Fine Print</a></li>
+      <li><a href="maze-solver.html">Maze solver</a></li>
+      <li><a href="ai-judge.html">AI judge study</a></li>
+      <li><a href="guitar-hero.html">Guitar Hero</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
