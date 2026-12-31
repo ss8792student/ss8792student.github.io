@@ -138,6 +138,10 @@ pre mark { display: block; padding-inline: 1.25rem; background: var(--yellow); c
 .pic { display: block; }
 .pic:hover { background: none; outline: 3px solid var(--yellow); }
 
+.wins { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: start; margin-top: 1.25rem; }
+.wins table { margin-top: 0; grid-column: 1; grid-row: 1; }
+.wins figure { grid-column: 2; grid-row: 1; }
+
 /* Statement */
 .statement { display: grid; grid-template-columns: minmax(0, 40rem) minmax(0, 18rem); justify-content: space-between; gap: 2.5rem clamp(2rem, 6vw, 5rem); padding-top: clamp(2.5rem, 5vw, 4rem); align-items: start; }
 .statement .words p { margin-top: 1.1rem; font-size: 1.125rem; line-height: 1.65; }
@@ -150,6 +154,11 @@ p.next { margin-top: 1.5rem; }
   .statement figure { max-width: 16rem; order: -1; }
   .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lead-work .shots { height: 20rem; }
+}
+@media (max-width: 52rem) {
+  .wins { grid-template-columns: minmax(0, 1fr); }
+  .wins table, .wins figure { grid-column: 1; grid-row: auto; }
+  .wins figure { max-width: 24rem; }
 }
 @media (max-width: 36rem) {
   .site-header nav { gap: .25rem 1.1rem; }
