@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Keeps this portfolio out of search engines. Delete the next line to let people find it by searching. -->
+<meta name="robots" content="noindex, noimageindex">
+<title>Guitar Hero, Sahasra Sarapu</title>
+<meta name="description" content="A 37-key guitar that makes its own sound, 44,100 samples a second.">
+<meta property="og:title" content="Guitar Hero, Sahasra Sarapu">
+<meta property="og:description" content="A 37-key guitar that makes its own sound, 44,100 samples a second.">
+<meta property="og:image" content="https://ss8792student.github.io/img/share.jpg">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="page">
+    <a class="name" href="../">Sahasra Sarapu</a>
+    <nav aria-label="Main">
+      <a href="../#research">Research</a>
+      <a href="../#projects" aria-current="page">Projects</a>
+      <a href="../#about">About</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="page">
+<div class="head">
+  <h1>Guitar Hero</h1>
+  <p class="lead">A 37-key guitar that makes its own sound, 44,100 samples a second. There are no recordings in it, only math.</p>
+</div>
+
+<section class="guitar next">
+  <canvas role="img" aria-label="The sound wave coming from the guitar"></canvas>
+  <div class="scroll"><div class="piano" role="group" aria-label="Guitar keys"></div></div>
+  <div class="controls">
+    <button class="button main" type="button" data-scale>Play a scale</button>
+    <span class="count">Or type the letters on the keys, or tap them.</span>
+  </div>
+  <figcaption>My Java classes, translated to JavaScript so you can play them here. The original is a Java program that you play by typing.</figcaption>
+</section>
+
+<dl class="facts">
+  <dt>My part</dt><dd>The ring buffer, the string, and the program that plays all 37 strings. The assignment came with the library that sends sound to the speakers.</dd>
+  <dt>When</dt><dd>October 2026, for Advanced CS 3</dd>
+  <dt>Built with</dt><dd>Java</dd>
+  <dt>Skills shown</dt><dd>Ring buffers, writing fast code, object-oriented design</dd>
+  <dt>Result</dt><dd>A playable instrument covering three octaves</dd>
+</dl>
+
+<section class="block">
+  <h2>One string</h2>
+  <div class="explain">
+    <pre tabindex="0"><code><span class="l">/** advance the simulation one time step */</span><span class="l">public void tic() {</span><span class="l">    ticCalled++;</span><span class="l">    double num1 = buffer.dequeue();</span><span class="l">    double num2 = buffer.peek();</span><mark>    double num3 = ((num1+num2)/2.0)*0.994;</mark><span class="l">    buffer.enqueue(num3);</span><span class="l">}</span></code></pre>
+    <div>
+      <p>Plucking a string fills a buffer with random noise. After that, the program takes the first two samples, averages them, makes the result a tiny bit quieter, and puts it at the back.</p>
+      <p>Averaging smooths the noise into a note, and the 0.994 makes it fade like a real string. A longer buffer plays a lower note.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Keeping up with 44,100 samples a second</h2>
+  <div class="explain">
+    <pre tabindex="0"><code><span class="l">/** add item x to the end */</span><span class="l">public void enqueue(double x) {</span><span class="l">    if(isFull())</span><span class="l">        throw new RuntimeException();</span><span class="l">    data[last] = x;</span><mark>    last = (last + 1) % data.length;</mark><span class="l">    size++;</span><span class="l">}</span><span class="l"></span><span class="l">/** delete and return item from the front */</span><span class="l">public double dequeue() {</span><span class="l">    if(isEmpty())</span><span class="l">        throw new RuntimeException();</span><span class="l">    double num = data[first];</span><mark>    first = (first + 1) % data.length;</mark><span class="l">    size--;</span><span class="l">    return num;</span><span class="l">}</span></code></pre>
+    <div>
+      <p>With 37 strings, the buffers get updated more than 1.6 million times every second. Shifting a whole array each time would be far too slow.</p>
+      <p>A ring buffer never shifts anything. It moves two markers around the array, and the remainder operator wraps them back to the start. Adding and removing take the same time no matter how long the buffer is.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="page">
+    <div>
+      <h2>Contact</h2>
+      <p><a href="mailto:ssarapu09@gmail.com">ssarapu09@gmail.com</a></p>
+    </div>
+    <ul>
+      <li><a href="../#projects">All projects</a></li>
+      <li><a href="maze-solver.html">Maze solver</a></li>
+      <li><a href="guitar-hero.html">Guitar Hero</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="guitar.js" defer></script>
+</body>
+</html>

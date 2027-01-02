@@ -39,29 +39,47 @@ window.SITE = {
       where: "Algoverse AI Research Program, first author, August 2026 to now",
       status: "ajrsStatus",
       lead: "Push back on an AI judge and it will often change its grade. We test whether it changed its mind, or only its answer.",
-      points: [
-        "Built the code that runs the judge's first verdicts and records what's happening inside the model as it decides.",
-        "Trained probes on those recordings. A probe is a small model that reads whether the judge seems to know an answer is right, whatever it says out loud.",
-        "Ran a share of the main experiment on Kaggle GPUs, with the analysis plan written down before the results came in.",
-        "Wrote the abstract and the section on probes. I work with three other students and our mentor."
+      stats: [
+        { n: "7,188", l: "follow-up tests run on Kaggle GPUs" },
+        { n: "7", l: "probes trained" },
+        { n: "364", l: "math problems" }
       ],
+      points: [
+        "Built the code that runs the judge's first verdicts and records what's happening inside a 14-billion-parameter model as it decides.",
+        "Trained seven probes on those recordings. A probe is a small model that reads whether the judge seems to know an answer is right, whatever it says out loud.",
+        "Ran a share of the main experiment, with the analysis plan written down before the results came in.",
+        "Wrote the abstract and the section on probes. I work with three other students and our mentor, who reviews all of my code on GitHub before it's merged."
+      ],
+      note: "Paper: \"Saying Is Believing? Separating an LLM Judge's Belief from Its Verdict Under Pushback.\" Accepted to the EvalAIScientists workshop at AAAI-27.",
       links: []
     },
     {
       title: "Do AI judges miss more mistakes in Tenglish?",
       where: "Independent study, November 2026 to now",
-      status: "Pilot in progress",
+      status: "Pilot done, round 2 in progress",
       lead: "Tenglish is the mix of Telugu and English I speak at home. I'm testing whether an AI judge gets worse at catching a wrong answer when it's written that way.",
       stats: [
-        { n: "320", l: "draft test answers" },
-        { n: "40", l: "school questions" },
-        { n: "4", l: "versions of each, from English to Telugu" }
+        { n: "240", l: "test answers I built for the pilot" },
+        { n: "20", l: "school questions" },
+        { n: "4", l: "ways of writing each answer, from English to Telugu" }
       ],
+      chart: {
+        title: "Planted mistakes caught, out of 20",
+        max: 20,
+        rows: [
+          { l: "Gemini, English", n: 20 },
+          { l: "Gemini, Tenglish", n: 15 },
+          { l: "Qwen, English", n: 20 },
+          { l: "Qwen, Tenglish", n: 10 }
+        ],
+        note: "Tenglish here is typed in English letters, spelled the way I normally type it. The mistakes are in the Telugu words. The models are Gemini 3.5 Flash-Lite and Qwen3.5-9B."
+      },
       points: [
-        "Every correct answer has a twin with one mistake planted in it, so I can measure what the judge misses.",
-        "Native Telugu speakers check the Telugu before any result counts.",
-        "The pilot is small on purpose. If it holds up, the full study tests more judges."
+        "Each correct answer has copies with one wrong word planted in them, so I can count what a judge misses.",
+        "When the same Telugu words were in Telugu script, the judges caught 19 and 20 of the 20. The spelling seems to be what throws them off.",
+        "Twenty questions is small, so this is a sign and not proof. Round 2 has new questions and four judges, and I wrote the rules for it before running anything."
       ],
+      note: "AI drafted the pilot questions. My mom and I checked all 20 in Telugu and Tenglish, and we reworded seven sentences.",
       links: []
     }
   ],
@@ -83,7 +101,8 @@ window.SITE = {
         "I wrote the code: photo and PDF reading, privacy, source links, fact checks, and deadline math. Samanvi led the interface design and testing.",
         "Names, addresses, and account numbers are hidden on the phone before anything is sent.",
         "Deadlines come from code, not AI. It skips weekends and federal holidays and shows its math.",
-        "Built with JavaScript, React, and the Claude API."
+        "We tested it on phones with letters in English, Spanish, and Arabic. That's how we found out it wasn't hiding home addresses, so I don't call anything done until I've tried it on a phone.",
+        "Built with JavaScript, React, and the Claude API. The privacy, date, and number checks have 15 automated tests."
       ],
       note: "The two-step checking came from my research on LLM judges. I wrote most of the code and used Claude to find bugs, suggest fixes, and clean up the code.",
       links: [
@@ -128,6 +147,24 @@ window.SITE = {
       links: []
     },
     {
+      title: "Java you can play with",
+      where: "Advanced CS 3, September to October 2026",
+      lead: "A maze solver and a guitar, both class projects in Java. I translated them to JavaScript so they run in your browser.",
+      stats: [
+        { n: "200 of 200", l: "random mazes solved in testing" },
+        { n: "44,100", l: "sound samples a second from the guitar" },
+        { n: "37", l: "strings, each on its own ring buffer" }
+      ],
+      points: [
+        "The maze solver is a depth-first search running on a stack I wrote myself. The starter code only makes the maze.",
+        "The guitar has no recordings in it. Every note is computed, and the buffers update more than 1.6 million times a second."
+      ],
+      links: [
+        { label: "Solve a maze", href: "demos/maze-solver.html" },
+        { label: "Play the guitar", href: "demos/guitar-hero.html" }
+      ]
+    },
+    {
       title: "AI reading coach",
       where: "2026",
       status: "In development",
@@ -154,10 +191,11 @@ window.SITE = {
 
   /* ---------- Leadership page ---------- */
   awards: [
+    { lead: "Paper accepted", org: "EvalAIScientists workshop, AAAI-27", detail: "First author, on whether AI judges hold on to what they believe under pushback" },
     { lead: "2nd in the nation", org: "Business Professionals of America", detail: "Computer Network Technology, National Leadership Conference, 2026" },
     { lead: "Winner", org: "Congressional App Challenge", detail: "Fine Print, Texas District 26, 2026" },
     { lead: "State qualifier, two years", org: "Texas DECA", detail: "Buying and Merchandising Operations Research, 2027, and Community Giving Project, 2026" },
-    { lead: "6th place", org: "Frisco Cup", detail: "Frisco ISD programming contest" }
+    { lead: "6th place", org: "Frisco Cup", detail: "Frisco ISD programming contest, novice category, 2024" }
   ],
 
   /* Codes for looking these up at verify.certiport.com */
@@ -184,7 +222,7 @@ window.SITE = {
     code: "Java and Python most, then JavaScript, TypeScript, React, HTML/CSS, C, and C++",
     tools: "Git, GitHub, Kaggle, Hugging Face, Streamlit, Vercel",
     languages: "English, Telugu (spoken), Spanish (AP level)",
-    summer: "Natural Language Processing with Python, an 8-week research workshop at UT Dallas",
+    summer: "Natural Language Processing with Python, an 8-week research workshop at UT Dallas. We covered part-of-speech tagging, word sense disambiguation, and document classification.",
     coursesNow: "AP Calculus BC, AP Statistics, AP Physics C, Advanced CS 3 (data structures and algorithms), AP English Language, AP Spanish, AP US History, AP European History",
     coursesDone: "AP Computer Science A, AP Computer Science Principles, AP Calculus AB, AP Precalculus"
   }

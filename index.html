@@ -6,9 +6,9 @@
 <!-- Keeps this site out of Google and other search engines. Delete the next line to let people find it by searching. -->
 <meta name="robots" content="noindex, noimageindex">
 <title>Sahasra Sarapu</title>
-<meta name="description" content="Sahasra Sarapu studies whether AI can be trusted to judge language, and works on apps and a nonprofit that help people read, learn, and be understood. Open to remote internships and research positions from March 2027.">
+<meta name="description" content="Sahasra Sarapu studies whether AI can be trusted to judge language, and works on apps and a nonprofit that help people read, learn, and be understood. Looking for a remote AI, NLP, or software internship from March 2027.">
 <meta property="og:title" content="Sahasra Sarapu">
-<meta property="og:description" content="AI research, Fine Print, and Books Without Borders. Open to remote internships and research positions from March 2027.">
+<meta property="og:description" content="AI research, Fine Print, and Books Without Borders. Looking for a remote AI, NLP, or software internship from March 2027.">
 <meta property="og:image" content="https://ss8792student.github.io/img/share.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ffffff">
@@ -97,6 +97,12 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
 .proof li:first-child { padding-left: 0; border-left: 0; }
 .proof b { display: block; font-size: clamp(1.45rem, 1.1rem + 1vw, 2rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
 .proof span { display: block; margin-top: .55rem; color: var(--slate); font-size: .98rem; line-height: 1.42; }
+
+/* What I can help with */
+.help { padding-top: clamp(3.5rem, 7vw, 6rem); }
+.help ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 1.9rem; }
+.help h3 { font-size: 1.3rem; letter-spacing: -.015em; line-height: 1.25; }
+.help p { margin-top: .6rem; color: var(--slate); }
 
 /* ---------- Home: be the judge ---------- */
 .judge { background: var(--mist); margin-top: var(--gap); padding-block: clamp(3.5rem, 7vw, 6rem); }
@@ -196,6 +202,9 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
 .head { padding-block: clamp(2rem, 6vw, 5rem) clamp(1rem, 3vw, 2rem); }
 .head h1 { font-size: clamp(2.7rem, 1.7rem + 4vw, 5rem); font-weight: 750; letter-spacing: -.04em; line-height: 1; }
 .head p { margin-top: 1.2rem; font-size: clamp(1.15rem, 1.05rem + .5vw, 1.4rem); line-height: 1.45; max-width: 44ch; text-wrap: pretty; }
+.head.pic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); gap: 2rem clamp(2rem, 6vw, 5.5rem); align-items: end; }
+.head.pic img { border-radius: 6px; width: 100%; }
+.head.pic .cap { margin-top: .7rem; font-size: .98rem; line-height: 1.42; }
 .entry { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem clamp(2rem, 6vw, 5.5rem); padding-block: clamp(2.5rem, 5vw, 4.25rem); border-top: 1px solid var(--line); }
 .entry h2 { font-size: clamp(1.6rem, 1.25rem + 1.3vw, 2.25rem); line-height: 1.14; }
 .entry .side { align-self: start; }
@@ -215,7 +224,7 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
 .chart h3 { font-size: 1.02rem; font-weight: 600; letter-spacing: 0; line-height: 1.4; }
 .chart div { display: grid; grid-template-columns: 8.6rem minmax(0, 1fr) 2.6rem; align-items: center; gap: .8rem; margin-top: .7rem; }
 .chart i { display: block; height: 1.15rem; width: var(--w); background: var(--slate); transform-origin: left; }
-.chart div:first-of-type i { background: var(--green); }
+.chart div:nth-of-type(even) i { background: var(--green); }
 .js .chart i { transform: scaleX(0); transition: transform .9s var(--ease); }
 .js .chart.in i { transform: none; }
 .chart b { font-weight: 650; }
@@ -249,7 +258,8 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 859px) {
-  .judge .wrap, .two, .pair, .entry, .about { grid-template-columns: minmax(0, 1fr); }
+  .judge .wrap, .two, .pair, .entry, .about, .help ul, .head.pic { grid-template-columns: minmax(0, 1fr); }
+  .head.pic figure { max-width: 17rem; }
   .proof, .certs { grid-template-columns: 1fr 1fr; }
   .proof li:nth-child(odd), .certs li:nth-child(odd) { padding-left: 0; border-left: 0; }
   .proof li:nth-child(n+3), .certs li:nth-child(n+3) { border-top: 1px solid var(--line); }
@@ -309,7 +319,7 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
         <div>
           <h1>Sahasra Sarapu</h1>
           <p class="say">I study whether AI can be trusted to judge language. Most of my other work, from my apps to my nonprofit, is about helping people read, learn, and be understood.</p>
-          <p class="now">Junior at Panther Creek High School in Frisco, Texas. Open to remote internships and research positions from March 2027.</p>
+          <p class="now">Junior at Panther Creek High School in Frisco, Texas. Looking for a remote internship or research position in AI, NLP, or software, starting March 2027.</p>
           <div class="do">
             <a class="btn" href="#work">See my work</a>
             <a class="btn line" href="#contact">Email me</a>
@@ -319,11 +329,20 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
       </div>
 
       <ul class="proof">
+        <li><b>First author</b><span>on an AI paper accepted to an AAAI-27 workshop</span></li>
         <li><b>2nd in the nation</b><span>Computer Network Technology, BPA nationals 2026</span></li>
         <li><b>App Challenge winner</b><span>2026 Congressional App Challenge, Texas District 26</span></li>
-        <li><b>First author</b><span>on an AI paper accepted to an AAAI-27 workshop</span></li>
         <li><b>Top 2%</b><span>of my class, with a 4.0 GPA and a 1510 SAT</span></li>
       </ul>
+
+      <div class="help">
+        <h2>What I can help with</h2>
+        <ul>
+          <li><h3>AI evaluation</h3><p>Running models, testing the judges that grade them, and finding where the scores go wrong. For my workshop paper I ran 7,188 tests and trained seven probes on a 14-billion-parameter model.</p></li>
+          <li><h3>Language data and NLP</h3><p>Building datasets and checking them with people who speak the language. My latest has 240 answers in English, Telugu, and the mix of the two.</p></li>
+          <li><h3>Software</h3><p>Building apps from the interface to the API, then testing them on real phones. Mostly Python, Java, JavaScript, and React.</p></li>
+        </ul>
+      </div>
     </div>
 
     <div class="judge">
@@ -359,7 +378,7 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
           <div class="tell" id="tell" aria-live="polite">
             <p><strong id="said">They say the same thing.</strong> B is in Tenglish, the mix of Telugu and English I speak at home.</p>
             <p class="soft"><span class="key" aria-hidden="true"></span>Telugu words are marked. <button class="script" type="button" id="script">Show them in Roman letters</button></p>
-            <p>I'm testing whether AI judges miss more mistakes in answers written like B. <a href="#research">Read about the study</a></p>
+            <p>AI judges have a harder time. In my 20-question pilot, two of them caught all 20 mistakes in English, but only 15 and 10 when the answers were in Tenglish typed in Roman letters. <a href="#research">Read about the study</a></p>
           </div>
         </div>
       </div>
@@ -452,7 +471,7 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
   <!-- ================= PROJECTS ================= -->
   <section class="view" id="projects">
     <div class="wrap">
-      <div class="head"><h1>Projects</h1><p>An app, a nonprofit, a bookstore study, and two AI tutors. Most of them come back to reading.</p></div>
+      <div class="head"><h1>Projects</h1><p>Apps, a nonprofit, a bookstore study, and some Java you can play with. Most of them come back to reading.</p></div>
       <div data-entries="projects"></div>
     </div>
   </section>
@@ -460,7 +479,7 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
   <!-- ================= LEADERSHIP ================= -->
   <section class="view" id="leadership">
     <div class="wrap">
-      <div class="head"><h1>Leadership</h1><p>Awards, certifications, and what I run at Panther Creek High School.</p></div>
+      <div class="head pic"><div><h1>Leadership</h1><p>Awards, certifications, and what I run at Panther Creek High School.</p></div><figure><img src="img/bpa-nationals.jpg" width="760" height="950" loading="lazy" alt="Sahasra holding her second-place trophy and medal at BPA nationals"><figcaption class="cap">BPA nationals in Nashville, May 2026.</figcaption></figure></div>
       <div class="sec" style="padding-top:2rem"><h2>Awards</h2><ul class="rows" data-rows="awards"></ul></div>
       <div class="sec"><h2>Certifications</h2><p class="soft">IT Specialist certifications from Pearson and Certiport. The codes below can be used to look them up at <a href="https://verify.certiport.com">verify.certiport.com</a>.</p><ul class="certs" data-certs="codes"></ul></div>
       <div class="sec"><h2>Roles</h2><ul class="rows" data-rows="roles"></ul></div>
@@ -488,7 +507,7 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
 <footer class="contact" id="contact">
   <div class="wrap">
     <h2>I'm looking for a remote internship or research position</h2>
-    <p>I can start part time in March 2027 and work more hours over the summer. I've tested AI models, built datasets, and made web apps, but I learn fast and I'm open to helping wherever needed.</p>
+    <p>I can start part time in March 2027 and work more hours over the summer. I do AI evaluation, language data work, and software development, mostly in Python, Java, and JavaScript. If you need something I haven't done yet, I'll learn it.</p>
     <div class="do">
       <a class="mail" data-email-link href="mailto:ssarapu09@gmail.com"><span data-email>ssarapu09@gmail.com</span></a>
       <button class="btn" type="button" data-copy>Copy email</button>
