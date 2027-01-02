@@ -26,11 +26,11 @@ window.SITE = {
 
   email: "ssarapu09@gmail.com",
   github: "https://github.com/ss8792student",
-  updated: "December 2026",
+  updated: "January 2027",
 
-  /* When the AAAI workshop answers, change this one line. It shows on the
+  /* To change the paper's status, edit this one line. It shows on the
      Research page. The home page has it too: search index.html for "AAAI". */
-  ajrsStatus: "Submitted to an AAAI-27 workshop, decision pending",
+  ajrsStatus: "Accepted to an AAAI-27 workshop",
 
   /* ---------- Research page ---------- */
   research: [
