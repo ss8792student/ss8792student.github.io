@@ -222,7 +222,7 @@ window.SITE = {
     code: "Java and Python most, then JavaScript, TypeScript, React, HTML/CSS, C, and C++",
     tools: "Git, GitHub, Kaggle, Hugging Face, Streamlit, Vercel",
     languages: "English, Telugu (spoken), Spanish (AP level)",
-    summer: "Natural Language Processing with Python, an 8-week research workshop at UT Dallas. We covered part-of-speech tagging, word sense disambiguation, and document classification.",
+    summer: "Research intern at UT Dallas, in an 8-week internship on natural language processing with Python. We covered part-of-speech tagging, word sense disambiguation, and document classification.",
     coursesNow: "AP Calculus BC, AP Statistics, AP Physics C, Advanced CS 3 (data structures and algorithms), AP English Language, AP Spanish, AP US History, AP European History",
     coursesDone: "AP Computer Science A, AP Computer Science Principles, AP Calculus AB, AP Precalculus"
   }
