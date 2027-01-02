@@ -1,0 +1,2 @@
+User-agent: *
+Disallow: /programmer/files/Sahasra_Sarapu_Resume.pdf
