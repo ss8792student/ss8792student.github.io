@@ -100,7 +100,7 @@ function draw(canvas, model) {
   const line = Math.max(1, Math.round(px / 620));
   const pad = Math.max(1, Math.round(box * .22));
   const css = getComputedStyle(document.documentElement);
-  const color = { [ON_CURRENT]: css.getPropertyValue("--blue"), [DEAD_END]: css.getPropertyValue("--yellow") };
+  const color = { [ON_CURRENT]: css.getPropertyValue("--path"), [DEAD_END]: css.getPropertyValue("--dead") };
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, px, px);
   const g = model.grid;
@@ -113,7 +113,7 @@ function draw(canvas, model) {
     if (r > 0 && !cell.top && g[r - 1][c].status === cell.status) ctx.fillRect(x + pad, y - pad, s, 2 * pad);
     if (c > 0 && !cell.left && g[r][c - 1].status === cell.status) ctx.fillRect(x - pad, y + pad, 2 * pad, s);
   }
-  ctx.fillStyle = "#1a1a1a";
+  ctx.fillStyle = "#15203a";
   for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
     const cell = g[r][c], x = off + c * box, y = off + r * box;
     if (cell.top) ctx.fillRect(x, y, box + line, line);

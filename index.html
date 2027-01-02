@@ -189,9 +189,16 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
 .pair .links { margin-top: .8rem; }
 
 /* Certifications */
-.certs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); }
-.certs li { padding: 1.2rem clamp(.9rem, 2vw, 1.5rem); border-left: 1px solid var(--line); }
-.certs li:first-child { padding-left: 0; border: 0; }
+.certs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem clamp(1rem, 2.5vw, 2rem); }
+.certs a, .train a { display: block; margin-bottom: .9rem; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; transition: border-color .15s; }
+.certs a:hover, .train a:hover { border-color: var(--green); }
+.certs img { width: 100%; }
+.train { display: flex; flex-wrap: wrap; gap: 1.8rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 1.8rem; }
+.train li { width: min-content; min-width: 15rem; }
+.train a { width: max-content; }
+.train img { height: 14rem; width: auto; max-width: none; }
+.train b { display: block; font-weight: 650; font-size: 1.12rem; line-height: 1.3; }
+.train span { display: block; margin-top: .25rem; color: var(--slate); font-size: .95rem; line-height: 1.45; }
 .certs b { display: block; font-weight: 650; font-size: 1.12rem; line-height: 1.3; }
 .certs span { display: block; color: var(--slate); font-size: .95rem; }
 .sec { padding-top: var(--gap); }
@@ -202,9 +209,6 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
 .head { padding-block: clamp(2rem, 6vw, 5rem) clamp(1rem, 3vw, 2rem); }
 .head h1 { font-size: clamp(2.7rem, 1.7rem + 4vw, 5rem); font-weight: 750; letter-spacing: -.04em; line-height: 1; }
 .head p { margin-top: 1.2rem; font-size: clamp(1.15rem, 1.05rem + .5vw, 1.4rem); line-height: 1.45; max-width: 44ch; text-wrap: pretty; }
-.head.pic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); gap: 2rem clamp(2rem, 6vw, 5.5rem); align-items: end; }
-.head.pic img { border-radius: 6px; width: 100%; }
-.head.pic .cap { margin-top: .7rem; font-size: .98rem; line-height: 1.42; }
 .entry { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem clamp(2rem, 6vw, 5.5rem); padding-block: clamp(2.5rem, 5vw, 4.25rem); border-top: 1px solid var(--line); }
 .entry h2 { font-size: clamp(1.6rem, 1.25rem + 1.3vw, 2.25rem); line-height: 1.14; }
 .entry .side { align-self: start; }
@@ -235,6 +239,16 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
 .rows b { font-weight: 650; font-size: 1.12rem; line-height: 1.45; }
 .rows .d { color: var(--slate); }
 
+/* Awards, with the nationals photo beside them */
+.won { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.won img { border-radius: 6px; width: 100%; }
+.won .cap { margin-top: .7rem; }
+@media (min-width: 860px) {
+  .won .rows li { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); }
+  .won .rows b { grid-row: 1 / 3; }
+  .won .rows .d { grid-column: 2; }
+}
+
 .about { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: start; padding-top: clamp(1rem, 3vw, 2rem); }
 .about img { border-radius: 6px; width: 100%; }
 .prose { max-width: 40rem; }
@@ -258,11 +272,11 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 859px) {
-  .judge .wrap, .two, .pair, .entry, .about, .help ul, .head.pic { grid-template-columns: minmax(0, 1fr); }
-  .head.pic figure { max-width: 17rem; }
+  .judge .wrap, .two, .pair, .entry, .about, .help ul, .won { grid-template-columns: minmax(0, 1fr); }
+  .won figure { max-width: 17rem; }
   .proof, .certs { grid-template-columns: 1fr 1fr; }
-  .proof li:nth-child(odd), .certs li:nth-child(odd) { padding-left: 0; border-left: 0; }
-  .proof li:nth-child(n+3), .certs li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .proof li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .proof li:nth-child(n+3) { border-top: 1px solid var(--line); }
   .fp { grid-template-columns: minmax(0, 1fr); }
   .phone { display: none; }
   .steps li:first-child img { object-position: bottom; }
@@ -284,7 +298,7 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
   .face img { object-position: 50% 22%; }
 }
 @media (max-width: 420px) {
-  .proof li, .certs li { padding-inline: .9rem .4rem; }
+  .proof li { padding-inline: .9rem .4rem; }
   .facts div { grid-template-columns: 1fr; gap: .15rem; }
   .chart div { grid-template-columns: 6.6rem minmax(0, 1fr) 2.4rem; gap: .6rem; }
 }
@@ -479,9 +493,10 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
   <!-- ================= LEADERSHIP ================= -->
   <section class="view" id="leadership">
     <div class="wrap">
-      <div class="head pic"><div><h1>Leadership</h1><p>Awards, certifications, and what I run at Panther Creek High School.</p></div><figure><img src="img/bpa-nationals.jpg" width="760" height="950" loading="lazy" alt="Sahasra holding her second-place trophy and medal at BPA nationals"><figcaption class="cap">BPA nationals in Nashville, May 2026.</figcaption></figure></div>
-      <div class="sec" style="padding-top:2rem"><h2>Awards</h2><ul class="rows" data-rows="awards"></ul></div>
+      <div class="head"><h1>Leadership</h1><p>Awards, certifications, and what I run at Panther Creek High School.</p></div>
+      <div class="sec won" style="padding-top:2rem"><div><h2>Awards</h2><ul class="rows" data-rows="awards"></ul></div><figure><img src="img/bpa-nationals.jpg" width="760" height="950" loading="lazy" alt="Sahasra holding her second-place trophy and medal at BPA nationals"><figcaption class="cap">BPA nationals in Nashville, May 2026.</figcaption></figure></div>
       <div class="sec"><h2>Certifications</h2><p class="soft">IT Specialist certifications from Pearson and Certiport. The codes below can be used to look them up at <a href="https://verify.certiport.com">verify.certiport.com</a>.</p><ul class="certs" data-certs="codes"></ul></div>
+      <div class="sec"><h2>Training</h2><ul class="train" id="train"></ul></div>
       <div class="sec"><h2>Roles</h2><ul class="rows" data-rows="roles"></ul></div>
     </div>
   </section>
@@ -555,8 +570,10 @@ h2 { font-size: clamp(1.9rem, 1.35rem + 2.1vw, 3rem); }
   $$('[data-rows]').forEach(function (h) {
     h.innerHTML = (S[h.dataset.rows] || []).map(function (r) { return '<li><b>' + r.lead + '</b><span>' + r.org + '</span><span class="d">' + r.detail + '</span></li>'; }).join('');
   });
+  function cert(c, w, h) { return '<a href="img/certs/' + c.img + '.jpg"><img src="img/certs/' + c.img + '-small.jpg" width="' + w + '" height="' + h + '" loading="lazy" alt="' + c.name + ' certificate, opens full size"></a>'; }
+  $('#train').innerHTML = (S.training || []).map(function (c) { return '<li>' + cert(c, c.w, c.h) + '<b>' + c.name + '</b><span>' + c.detail + '</span></li>'; }).join('');
   $$('[data-certs]').forEach(function (h) {
-    h.innerHTML = (S.certs || []).map(function (c) { return '<li><b>' + c.name + '</b><span>' + c.date + '</span>' + (h.dataset.certs === 'codes' ? '<span>' + c.code + '</span>' : '') + '</li>'; }).join('');
+    h.innerHTML = (S.certs || []).map(function (c) { return '<li>' + cert(c, 640, 495) + '<b>' + c.name + '</b><span>' + c.date + '</span>' + (h.dataset.certs === 'codes' ? '<span>' + c.code + '</span>' : '') + '</li>'; }).join('');
   });
   var A = S.about || {};
   $('#facts').innerHTML = [['Code', A.code], ['Tools', A.tools], ['Languages', A.languages], ['Summer 2026', A.summer], ['Classes now', A.coursesNow], ['Finished', A.coursesDone]]

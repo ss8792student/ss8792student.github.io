@@ -200,10 +200,16 @@ window.SITE = {
 
   /* Codes for looking these up at verify.certiport.com */
   certs: [
-    { name: "Artificial Intelligence", date: "May 2026", code: "w6cFe-48Ra" },
-    { name: "Network Security", date: "May 2026", code: "w6c2p-48eN" },
-    { name: "Java", date: "May 2026", code: "nT2X-DwVP" },
-    { name: "Networking", date: "May 2026", code: "y7b3-Dwza" }
+    { name: "Artificial Intelligence", date: "May 2026", code: "w6cFe-48Ra", img: "ai" },
+    { name: "Network Security", date: "May 2026", code: "w6c2p-48eN", img: "network-security" },
+    { name: "Java", date: "May 2026", code: "nT2X-DwVP", img: "java" },
+    { name: "Networking", date: "May 2026", code: "y7b3-Dwza", img: "networking" }
+  ],
+
+  /* Each certificate has two pictures in img/certs: name.jpg and name-small.jpg. w and h are the small one's size. */
+  training: [
+    { name: "Natural Language Processing with Python", detail: "An 8-week summer research internship at UT Dallas, June 8 to July 31, 2026.", img: "utdallas", w: 640, h: 495 },
+    { name: "C Programming Basics", detail: "Programiz, June 2022. C was the first text-based language I learned.", img: "c-programming", w: 452, h: 640 }
   ],
 
   roles: [

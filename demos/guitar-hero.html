@@ -10,40 +10,43 @@
 <meta property="og:title" content="Guitar Hero, Sahasra Sarapu">
 <meta property="og:description" content="A 37-key guitar that makes its own sound, 44,100 samples a second.">
 <meta property="og:image" content="https://ss8792student.github.io/img/share.jpg">
-<link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2315203a'/%3E%3Ctext x='16' y='22.5' font-family='Arial,sans-serif' font-weight='700' font-size='17' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="page">
-    <a class="name" href="../">Sahasra Sarapu</a>
-    <nav aria-label="Main">
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="../#home">Sahasra Sarapu</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Pages">
       <a href="../#research">Research</a>
       <a href="../#projects" aria-current="page">Projects</a>
+      <a href="../#leadership">Leadership</a>
       <a href="../#about">About</a>
       <a href="../#contact">Contact</a>
     </nav>
   </div>
 </header>
-<main id="main" class="page">
+<main id="main" class="wrap">
 <div class="head">
   <h1>Guitar Hero</h1>
-  <p class="lead">A 37-key guitar that makes its own sound, 44,100 samples a second. There are no recordings in it, only math.</p>
+  <p>A 37-key guitar that makes its own sound, 44,100 samples a second. There are no recordings in it, only math.</p>
+  <p class="links"><a href="../#projects">All projects</a><a href="maze-solver.html">Solve a maze</a></p>
 </div>
 
-<section class="guitar next">
+<section class="guitar">
   <canvas role="img" aria-label="The sound wave coming from the guitar"></canvas>
   <div class="scroll"><div class="piano" role="group" aria-label="Guitar keys"></div></div>
   <div class="controls">
-    <button class="button main" type="button" data-scale>Play a scale</button>
+    <button class="btn" type="button" data-scale>Play a scale</button>
     <span class="count">Or type the letters on the keys, or tap them.</span>
   </div>
   <figcaption>My Java classes, translated to JavaScript so you can play them here. The original is a Java program that you play by typing.</figcaption>
 </section>
 
-<dl class="facts">
+<dl class="spec">
   <dt>My part</dt><dd>The ring buffer, the string, and the program that plays all 37 strings. The assignment came with the library that sends sound to the speakers.</dd>
   <dt>When</dt><dd>October 2026, for Advanced CS 3</dd>
   <dt>Built with</dt><dd>Java</dd>
@@ -73,19 +76,32 @@
   </div>
 </section>
 </main>
-<footer class="site-footer">
-  <div class="page">
-    <div>
-      <h2>Contact</h2>
-      <p><a href="mailto:ssarapu09@gmail.com">ssarapu09@gmail.com</a></p>
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>I'm looking for a remote internship or research position</h2>
+    <p>I can start part time in March 2027 and work more hours over the summer. I do AI evaluation, language data work, and software development, mostly in Python, Java, and JavaScript. If you need something I haven't done yet, I'll learn it.</p>
+    <div class="do">
+      <a class="mail" data-email-link href="mailto:ssarapu09@gmail.com"><span data-email>ssarapu09@gmail.com</span></a>
+      <button class="btn" type="button" data-copy>Copy email</button>
     </div>
-    <ul>
-      <li><a href="../#projects">All projects</a></li>
-      <li><a href="maze-solver.html">Maze solver</a></li>
-      <li><a href="guitar-hero.html">Guitar Hero</a></li>
-    </ul>
+    <div class="foot"><span>Sahasra Sarapu</span><a data-github href="https://github.com/ss8792student">GitHub</a><span>Updated <span data-updated>January 2027</span></span></div>
   </div>
 </footer>
+<script>
+document.documentElement.classList.add('js');
+(function () {
+  var top = document.getElementById('top'), menu = top.querySelector('.menu'), copy = document.querySelector('[data-copy]');
+  function set(open) { top.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); menu.textContent = open ? 'Close' : 'Menu'; }
+  menu.addEventListener('click', function () { set(!top.classList.contains('open')); });
+  top.querySelector('nav').addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  addEventListener('scroll', function () { top.classList.toggle('stuck', scrollY > 8); }, { passive: true });
+  copy.addEventListener('click', function () {
+    function say(m) { copy.textContent = m; setTimeout(function () { copy.textContent = 'Copy email'; }, 1800); }
+    try { navigator.clipboard.writeText('ssarapu09@gmail.com').then(function () { say('Copied'); }, function () { say('Select the address to copy it'); }); }
+    catch (err) { say('Select the address to copy it'); }
+  });
+})();
+</script>
 <script src="guitar.js" defer></script>
 </body>
 </html>

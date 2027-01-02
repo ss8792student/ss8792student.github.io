@@ -49,7 +49,7 @@ function drawWave(wave) {
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, w, h);
-  ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--blue");
+  ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--green");
   ctx.lineWidth = 1.5 * ratio;
   ctx.beginPath();
   wave.forEach((s, n) => ctx.lineTo((n / (wave.length - 1)) * w, h / 2 - Math.max(-1, Math.min(1, s * 1.4)) * h * .47));
@@ -61,7 +61,7 @@ addEventListener("keydown", e => {
   if (e.key === "Tab" || e.key === "Enter") return;
   const i = KEYS.indexOf(e.key.toLowerCase());
   if (e.key.length !== 1 || i === -1) return;
-  const onControl = document.activeElement && document.activeElement.matches("a, .button");
+  const onControl = document.activeElement && document.activeElement.matches("a, .btn, .menu");
   if (e.key === " " && (onControl || !audio)) return;     // leave space alone until someone is playing
   e.preventDefault();
   play(i);
