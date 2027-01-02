@@ -32,7 +32,7 @@
 <main id="main" class="wrap">
 <div class="head">
   <h1>Guitar Hero</h1>
-  <p>A 37-key guitar that makes its own sound, 44,100 samples a second. There are no recordings in it, only math.</p>
+  <p>I coded this guitar in Java for class. It has 37 keys, and instead of using recordings, it calculates 44,100 sound samples a second.</p>
   <p class="links"><a href="../#projects">All projects</a><a href="maze-solver.html">Solve a maze</a></p>
 </div>
 
@@ -41,13 +41,13 @@
   <div class="scroll"><div class="piano" role="group" aria-label="Guitar keys"></div></div>
   <div class="controls">
     <button class="btn" type="button" data-scale>Play a scale</button>
-    <span class="count">Or type the letters on the keys, or tap them.</span>
+    <span class="count">You can also type the letters on the keys or tap them.</span>
   </div>
-  <figcaption>My Java classes, translated to JavaScript so you can play them here. The original is a Java program that you play by typing.</figcaption>
+  <figcaption>These are my Java classes, translated to JavaScript so you can play them here. You play the original Java program by typing.</figcaption>
 </section>
 
 <dl class="spec">
-  <dt>My part</dt><dd>The ring buffer, the string, and the program that plays all 37 strings. The assignment came with the library that sends sound to the speakers.</dd>
+  <dt>My part</dt><dd>I wrote the ring buffer, the string, and the program that plays all 37 strings. The assignment came with the library that sends sound to the speakers.</dd>
   <dt>When</dt><dd>October 2026, for Advanced CS 3</dd>
   <dt>Built with</dt><dd>Java</dd>
   <dt>Skills shown</dt><dd>Ring buffers, writing fast code, object-oriented design</dd>
@@ -59,7 +59,7 @@
   <div class="explain">
     <pre tabindex="0"><code><span class="l">/** advance the simulation one time step */</span><span class="l">public void tic() {</span><span class="l">    ticCalled++;</span><span class="l">    double num1 = buffer.dequeue();</span><span class="l">    double num2 = buffer.peek();</span><mark>    double num3 = ((num1+num2)/2.0)*0.994;</mark><span class="l">    buffer.enqueue(num3);</span><span class="l">}</span></code></pre>
     <div>
-      <p>Plucking a string fills a buffer with random noise. After that, the program takes the first two samples, averages them, makes the result a tiny bit quieter, and puts it at the back.</p>
+      <p>When you pluck a string, it fills a buffer with random noise. After that, the program takes the first two samples, averages them, makes the result a tiny bit quieter, and puts it at the back.</p>
       <p>Averaging smooths the noise into a note, and the 0.994 makes it fade like a real string. A longer buffer plays a lower note.</p>
     </div>
   </div>
@@ -70,8 +70,8 @@
   <div class="explain">
     <pre tabindex="0"><code><span class="l">/** add item x to the end */</span><span class="l">public void enqueue(double x) {</span><span class="l">    if(isFull())</span><span class="l">        throw new RuntimeException();</span><span class="l">    data[last] = x;</span><mark>    last = (last + 1) % data.length;</mark><span class="l">    size++;</span><span class="l">}</span><span class="l"></span><span class="l">/** delete and return item from the front */</span><span class="l">public double dequeue() {</span><span class="l">    if(isEmpty())</span><span class="l">        throw new RuntimeException();</span><span class="l">    double num = data[first];</span><mark>    first = (first + 1) % data.length;</mark><span class="l">    size--;</span><span class="l">    return num;</span><span class="l">}</span></code></pre>
     <div>
-      <p>With 37 strings, the buffers get updated more than 1.6 million times every second. Shifting a whole array each time would be far too slow.</p>
-      <p>A ring buffer never shifts anything. It moves two markers around the array, and the remainder operator wraps them back to the start. Adding and removing take the same time no matter how long the buffer is.</p>
+      <p>With 37 strings, the buffers get updated more than 1.6 million times every second, so shifting a whole array each time would be way too slow.</p>
+      <p>A ring buffer doesn't shift anything. It moves two markers around the array instead, and the remainder operator wraps them back to the start, so adding and removing take the same time no matter how long the buffer is.</p>
     </div>
   </div>
 </section>
@@ -79,7 +79,7 @@
 <footer class="contact" id="contact">
   <div class="wrap">
     <h2>I'm looking for a remote internship or research position</h2>
-    <p>I can start part time in March 2027 and work more hours over the summer. I do AI evaluation, language data work, and software development, mostly in Python, Java, and JavaScript. If you need something I haven't done yet, I'll learn it.</p>
+    <p>I can start part time in March 2027 and work more hours over the summer. I've tested AI models, built language datasets, and developed software, mostly in Python, Java, and JavaScript. I also learn fast, and I'm open to helping wherever I'm needed.</p>
     <div class="do">
       <a class="mail" data-email-link href="mailto:ssarapu09@gmail.com"><span data-email>ssarapu09@gmail.com</span></a>
       <button class="btn" type="button" data-copy>Copy email</button>

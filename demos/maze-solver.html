@@ -32,7 +32,7 @@
 <main id="main" class="wrap">
 <div class="head">
   <h1>Maze solver</h1>
-  <p>A Java program that searches a 2,209-cell maze, backs out of dead ends, and finds the exit.</p>
+  <p>I coded this in Java for class. It searches a maze with 2,209 cells, backs out of dead ends, and finds the exit.</p>
   <p class="links"><a href="../#projects">All projects</a><a href="guitar-hero.html">Play the guitar</a></p>
 </div>
 <div class="demo">
@@ -43,10 +43,10 @@
       <button class="btn line" type="button" data-new>New maze</button>
       <span class="count"></span>
     </div>
-    <figcaption>My Java code, translated to JavaScript so you can run it here. <span class="swatch path"></span> is the current path. <span class="swatch dead"></span> is a dead end.</figcaption>
+    <figcaption>This is my Java code, translated to JavaScript so you can run it here. <span class="swatch path"></span> is the current path, and <span class="swatch dead"></span> is a dead end.</figcaption>
   </figure>
   <dl class="spec">
-  <dt>My part</dt><dd>The search and the stack it runs on. The assignment came with code that makes the maze and draws the window.</dd>
+  <dt>My part</dt><dd>I wrote the search and the stack it runs on. The assignment came with code that makes the maze and draws the window.</dd>
   <dt>When</dt><dd>September 2026, for Advanced CS 3</dd>
   <dt>Built with</dt><dd>Java</dd>
   <dt>Skills shown</dt><dd>Data structures, algorithms, testing</dd>
@@ -60,8 +60,8 @@
     <pre tabindex="0"><code><span class="l">public void stepMaze() {</span><span class="l">    if(solveDone)</span><span class="l">        return;</span><span class="l">    if(stack.isEmpty()) {</span><span class="l">        solveDone = true;</span><span class="l">        return;</span><span class="l">    }</span><span class="l">    Location next = stack.peek();</span><span class="l">    if(next.getRow() == SIZE-1 &amp;&amp; next.getCol() == SIZE-1) {</span><span class="l">        solveDone = true;</span><span class="l">        view.updateView(grid);</span><span class="l">        return;</span><span class="l">    }</span><span class="l">    Location neighbor = freeNeighbors(next);</span><mark>    if(neighbor == null) {</mark><mark>        stack.pop();</mark><mark>        next.setStatus(Location.DEAD_END);</mark><span class="l">    }</span><span class="l">    else {</span><mark>        neighbor.setStatus(Location.ON_CURRENT);</mark><mark>        stack.push(neighbor);</mark><span class="l">    }</span><span class="l">    view.updateView(grid);</span><span class="l">}</span></code></pre>
     <div>
       <p>The program keeps its path on a stack, so the cell it's standing on is always on top.</p>
-      <p>At each step it looks for an open neighbor it hasn't visited. If there is one, it moves there and pushes it on the stack. If there isn't, it marks the cell as a dead end and pops back to the last cell.</p>
-      <p>This is a depth-first search. It never moves onto a cell it has already visited, so it can't get stuck in a loop.</p>
+      <p>At each step, it looks for an open neighbor it hasn't visited. If there is one, it moves there and pushes it on the stack. If there isn't, it marks the cell as a dead end and pops back to the last cell.</p>
+      <p>This is called a depth-first search. Since it never moves onto a cell it has already visited, it can't get stuck in a loop.</p>
     </div>
   </div>
 </section>
@@ -72,20 +72,20 @@
     <pre tabindex="0"><code><span class="l">private void doubleCapacity() {</span><mark>    int newSize = stack.length * 2;</mark><mark>    Location[] newStack = new Location[newSize];</mark><span class="l">    for(int i = 0; i &lt; stack.length; i++) {</span><span class="l">        newStack[i] = stack[i];</span><span class="l">    }</span><span class="l">    stack = newStack;</span><span class="l">}</span></code></pre>
     <div>
       <p>I wrote the stack from scratch instead of using Java's. It starts with room for 10 cells and doubles when it's full.</p>
-      <p>Doubling means the program rarely has to stop and copy, even when the path gets hundreds of cells long.</p>
+      <p>Since it doubles, the program rarely has to stop and copy everything, even when the path gets hundreds of cells long.</p>
     </div>
   </div>
 </section>
 
 <section class="block">
   <h2>How I know it works</h2>
-  <p>One solved maze doesn't prove much, since every maze is random. I ran it on 200 of them, and it reached the exit every time. The shortest took 305 steps and the longest took 3,495.</p>
+  <p>Every maze is random, so solving one doesn't prove much. I ran it on 200 of them, and it reached the exit every time. The shortest took 305 steps and the longest took 3,495.</p>
 </section>
 </main>
 <footer class="contact" id="contact">
   <div class="wrap">
     <h2>I'm looking for a remote internship or research position</h2>
-    <p>I can start part time in March 2027 and work more hours over the summer. I do AI evaluation, language data work, and software development, mostly in Python, Java, and JavaScript. If you need something I haven't done yet, I'll learn it.</p>
+    <p>I can start part time in March 2027 and work more hours over the summer. I've tested AI models, built language datasets, and developed software, mostly in Python, Java, and JavaScript. I also learn fast, and I'm open to helping wherever I'm needed.</p>
     <div class="do">
       <a class="mail" data-email-link href="mailto:ssarapu09@gmail.com"><span data-email>ssarapu09@gmail.com</span></a>
       <button class="btn" type="button" data-copy>Copy email</button>
